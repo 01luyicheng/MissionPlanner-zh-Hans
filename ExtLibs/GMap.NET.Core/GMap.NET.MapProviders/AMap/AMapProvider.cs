@@ -11,7 +11,7 @@
         public AMapProviderBase()
         {
             this.MaxZoom = null;
-            base.RefererUrl = "http://www.amap.com/";
+            base.RefererUrl = "https://www.amap.com/";
             base.Copyright = string.Format("©{0} 高德软件 Image© DigitalGlobe & chinasiwei | AIRBUS & EastDawn", DateTime.Today.Year);
         }
 
@@ -41,7 +41,7 @@
         private readonly Guid id = new Guid("EF3DD303-3F74-4938-BF40-232D0595EE88");
         public static readonly AMapProvider Instance = new AMapProvider();
         private readonly string name = Resources.Strings.AMap;
-        private static readonly string UrlFormat = "http://webrd04.is.autonavi.com/appmaptile?x={0}&y={1}&z={2}&lang=zh_cn&size=1&scale=1&style=7";
+        private static readonly string UrlFormat = "https://webrd04.is.autonavi.com/appmaptile?x={0}&y={1}&z={2}&lang=zh_cn&size=1&scale=1&style=7";
 
         public override PureImage GetTileImage(GPoint pos, int zoom)
         {
