@@ -7626,8 +7626,10 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
                 if (L10N.ConfigLang.IsChildOf(CultureInfo.GetCultureInfo("zh-Hans")))
                 {
                     CustomMessageBox.Show(
-                        "已为您默认使用【高德卫星地图】：无需申请 Key，中国大陆可直接访问。\r\n如需街道图，可在右上角地图类型中切换为【高德地图】。",
-                        "已默认使用高德地图");
+                        L10NU.GetString(
+                            "The default map has been switched to AMap Satellite. No API key is required and it is reachable from mainland China. Switch to AMap Street in the map type menu if you prefer a street map.",
+                            "The default map has been switched to AMap Satellite. No API key is required and it is reachable from mainland China. Switch to AMap Street in the map type menu if you prefer a street map."),
+                        L10NU.GetString("Default map switched", "Default map switched"));
 
                     try
                     {

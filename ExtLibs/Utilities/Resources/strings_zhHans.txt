@@ -475,3 +475,5 @@ You seem connected to {0} Wifi but it didn't answer our request. Do you want to 
 Please press {0} Power button {1} times=请按 {0} 电源键 {1} 次
 Couldn't contact {0}. Press the Power button {1} times. Do you want to try to connect again?=无法联系 {0}。请按电源键 {1} 次。要再试一次吗？
 Elevation above ground=高于地面高度
+The default map has been switched to AMap Satellite. No API key is required and it is reachable from mainland China. Switch to AMap Street in the map type menu if you prefer a street map.=已为您默认使用【高德卫星地图】：无需申请 Key，中国大陆可直接访问。如需街道图，可在右上角地图类型中切换为【高德地图】。
+Default map switched=已默认使用高德地图
