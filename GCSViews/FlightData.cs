@@ -548,6 +548,13 @@ namespace MissionPlanner.GCSViews
                 {
                 }
             }
+            else if (L10N.ConfigLang.IsChildOf(CultureInfo.GetCultureInfo("zh-Hans")))
+            {
+                // First start with a Chinese UI: show the whole country instead of the map's (0, 0) default.
+                gMapControl1.Position = new PointLatLng(35.0, 105.0);
+                Zoomlevel.Value = 4;
+                TRK_zoom.Value = 4;
+            }
 
             // update tabs displayed
             updateDisplayView();
