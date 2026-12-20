@@ -35,10 +35,10 @@ namespace MissionPlanner.Controls
                 return;
 
             if (CustomMessageBox.Show(
-                    "Could not load the saved signing keys:\n" + MAVAuthKeys.LoadError +
-                    "\n\nThe file has not been overwritten. If you can restore the original network adapter or computer, do that and restart Mission Planner.\n\n" +
-                    "Otherwise, set the unreadable file aside (it is renamed, not deleted) and start with an empty key list?",
-                    "Signing keys", MessageBoxButtons.YesNo) != (int)DialogResult.Yes)
+                    L10NU.GetString("Could not load the saved signing keys:", "Could not load the saved signing keys:") + "\n" + MAVAuthKeys.LoadError +
+                    "\n\n" + L10NU.GetString("The file has not been overwritten. If you can restore the original network adapter or computer, do that and restart Mission Planner.", "The file has not been overwritten. If you can restore the original network adapter or computer, do that and restart Mission Planner.") + "\n\n" +
+                    L10NU.GetString("Otherwise, set the unreadable file aside (it is renamed, not deleted) and start with an empty key list?", "Otherwise, set the unreadable file aside (it is renamed, not deleted) and start with an empty key list?"),
+                    L10NU.GetString("Signing keys", "Signing keys"), MessageBoxButtons.YesNo) != (int)DialogResult.Yes)
                 return;
 
             try
@@ -47,13 +47,13 @@ namespace MissionPlanner.Controls
                 LoadKeys();
                 UpdateLoadFailedState();
                 if (MAVAuthKeys.LoadFailed)
-                    CustomMessageBox.Show("Could not load the signing keys: " + MAVAuthKeys.LoadError);
+                    CustomMessageBox.Show(L10NU.GetString("Could not load the signing keys: ", "Could not load the signing keys: ") + MAVAuthKeys.LoadError);
                 else if (moved != null)
-                    CustomMessageBox.Show("The unreadable key file was renamed to " + moved);
+                    CustomMessageBox.Show(L10NU.GetString("The unreadable key file was renamed to ", "The unreadable key file was renamed to ") + moved);
             }
             catch (Exception ex)
             {
-                CustomMessageBox.Show("Could not set the key file aside: " + ex.Message);
+                CustomMessageBox.Show(L10NU.GetString("Could not set the key file aside: ", "Could not set the key file aside: ") + ex.Message);
             }
         }
 
@@ -81,7 +81,7 @@ namespace MissionPlanner.Controls
             }
             catch (Exception ex)
             {
-                CustomMessageBox.Show("Could not save signing keys: " + ex.Message);
+                CustomMessageBox.Show(L10NU.GetString("Could not save signing keys: ", "Could not save signing keys: ") + ex.Message);
             }
         }
 

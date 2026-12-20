@@ -248,7 +248,7 @@ namespace MissionPlanner
 
                 if (listener != null)
                 {
-                    LBL_gpsStatus.Text = "Waiting for a client on TCP port 14551";
+                    LBL_gpsStatus.Text = L10NU.GetString("Waiting for a client on TCP port 14551", "Waiting for a client on TCP port 14551");
 
                     start();
                 }

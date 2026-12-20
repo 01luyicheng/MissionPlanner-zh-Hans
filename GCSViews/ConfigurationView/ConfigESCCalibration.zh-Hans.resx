@@ -99,7 +99,7 @@
     <value>开始</value>
   </data>
   <data name="label10.Text">
-    <value>保持为 0 以使用接收机输入范围</value>
+    <value>设为电调的 PWM 范围（不能为 0）</value>
   </data>
   <data name="label11.Text">
     <value>电机解锁但油门为零时的转速（怠速）</value>
@@ -129,6 +129,6 @@
     <value>最大自转</value>
   </data>
   <data name="label9.Text">
-    <value>保持为 0 以使用接收机输入范围</value>
+    <value>设为电调的 PWM 范围（不能为 0）</value>
   </data>
 </root>

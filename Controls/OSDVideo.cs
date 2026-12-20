@@ -183,7 +183,7 @@ namespace MissionPlanner.Controls
                 Console.WriteLine(ex);
                 try
                 {
-                    BeginInvoke((Action)(() => CustomMessageBox.Show("Can not play the video file: " + ex.Message, Strings.ERROR)));
+                    BeginInvoke((Action)(() => CustomMessageBox.Show(MissionPlanner.Utilities.L10NU.GetString("Can not play the video file: ", "Can not play the video file: ") + ex.Message, Strings.ERROR)));
                 }
                 catch
                 {

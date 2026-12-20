@@ -477,3 +477,13 @@ Couldn't contact {0}. Press the Power button {1} times. Do you want to try to co
 Elevation above ground=高于地面高度
 The default map has been switched to AMap Satellite. No API key is required and it is reachable from mainland China. Switch to AMap Street in the map type menu if you prefer a street map.=已为您默认使用【高德卫星地图】：无需申请 Key，中国大陆可直接访问。如需街道图，可在右上角地图类型中切换为【高德地图】。
 Default map switched=已默认使用高德地图
+Could not load the signing keys: =无法加载签名密钥：
+The unreadable key file was renamed to =无法读取的密钥文件已重命名为 
+Could not set the key file aside: =无法移开密钥文件：
+Could not save signing keys: =无法保存签名密钥：
+Could not load the saved signing keys:=无法加载已保存的签名密钥：
+The file has not been overwritten. If you can restore the original network adapter or computer, do that and restart Mission Planner.=文件未被覆写。如果可以恢复原来的网络适配器或计算机，请恢复后重启 Mission Planner。
+Otherwise, set the unreadable file aside (it is renamed, not deleted) and start with an empty key list?=否则，是否将无法读取的文件移开（重命名而非删除）并从空密钥列表开始？
+Signing keys=签名密钥
+Can not play the video file: =无法播放视频文件：
+Waiting for a client on TCP port 14551=正在等待 TCP 端口 14551 上的客户端
