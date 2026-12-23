@@ -130,7 +130,7 @@
     <value>丢弃末端图像</value>
   </data>
   <data name="label3.Text" xml:space="preserve">
-    <value>最小快门速度 (s) (CAM)</value>
+    <value>最小快门 (s) (CAM)</value>
   </data>
   <data name="label1.Text" xml:space="preserve">
     <value>秒偏移</value>
@@ -157,7 +157,7 @@
     <value>执行</value>
   </data>
   <data name="BUT_browsedir.Text" xml:space="preserve">
-    <value>浏览目录</value>
+    <value>浏览图片</value>
   </data>
   <data name="BUT_networklinkgeoref.Text" xml:space="preserve">
     <value>定位Kml</value>
@@ -202,7 +202,7 @@
     <value>相对高度基准</value>
   </data>
   <data name="lbldrpstart.Text">
-    <value>开头丢弃的图像数</value>
+    <value>丢弃开头图像</value>
   </data>
   <data name="label11.Text" xml:space="preserve">
     <value>&gt;&gt;</value>
