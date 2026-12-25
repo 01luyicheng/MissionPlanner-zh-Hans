@@ -85,7 +85,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             {
                 _incalibrate = false;
                 Log.Error("Exception on level", ex);
-                CustomMessageBox.Show(L10NU.GetString("Failed to level"), Strings.ERROR);
+                CustomMessageBox.Show(MissionPlanner.Utilities.L10NU.GetString("Failed to level"), Strings.ERROR);
             }
         }
 
@@ -159,7 +159,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             catch (Exception ex)
             {
                 Log.Error("Exception on level", ex);
-                CustomMessageBox.Show(L10NU.GetString("Failed to level"), Strings.ERROR);
+                CustomMessageBox.Show(MissionPlanner.Utilities.L10NU.GetString("Failed to level"), Strings.ERROR);
             }
         }
 
@@ -181,7 +181,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             catch (Exception ex)
             {
                 Log.Error("Exception on simple accelerometer calibration", ex);
-                CustomMessageBox.Show(L10NU.GetString("Failed to simple accelerometer calibration"), Strings.ERROR);
+                CustomMessageBox.Show(MissionPlanner.Utilities.L10NU.GetString("Failed to simple accelerometer calibration"), Strings.ERROR);
             }
         }
     }

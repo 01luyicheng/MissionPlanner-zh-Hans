@@ -64,7 +64,7 @@ SR0_RC_CHAN,0
             }
             catch
             {
-                CustomMessageBox.Show(L10NU.GetString("Failed to set OSD rates."));
+                CustomMessageBox.Show(MissionPlanner.Utilities.L10NU.GetString("Failed to set OSD rates."));
             }
         }
     }
