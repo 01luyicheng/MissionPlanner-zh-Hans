@@ -452,7 +452,7 @@ namespace MissionPlanner.SimpleGrid
             }
             else
             {
-                CustomMessageBox.Show("Bad Grid", "Error");
+                CustomMessageBox.Show(L10NU.GetString("Bad Grid"), L10NU.GetString("Error"));
             }
         }
 

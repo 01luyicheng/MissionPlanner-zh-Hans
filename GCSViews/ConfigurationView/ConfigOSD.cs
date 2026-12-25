@@ -79,7 +79,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             if (MainV2.comPort.BaseStream == null || !MainV2.comPort.BaseStream.IsOpen)
             {
-                CustomMessageBox.Show("Your are not connected", Strings.ERROR);
+                CustomMessageBox.Show(L10NU.GetString("Your are not connected"), Strings.ERROR);
                 return false;
             }
 
@@ -123,7 +123,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             if (!CheckConnected())
                 return;
 
-            var dialog = new ProgressReporterDialogue() { StartPosition = FormStartPosition.CenterScreen, Text = "Updating Parameters..." };
+            var dialog = new ProgressReporterDialogue() { StartPosition = FormStartPosition.CenterScreen, Text = L10NU.GetString("Updating Parameters...") };
 
             var errors = new List<string>();
             int responseCount = 0;
@@ -184,7 +184,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             ICollection <(byte Screen, byte Index, string Name)> result = null;
 
-            var dialog = new ProgressReporterDialogue() { StartPosition = FormStartPosition.CenterScreen, Text = "Fetching Param Names" };
+            var dialog = new ProgressReporterDialogue() { StartPosition = FormStartPosition.CenterScreen, Text = L10NU.GetString("Fetching Param Names") };
 
             CancellationTokenSource cts = new CancellationTokenSource();
 
@@ -250,7 +250,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             if (!osdSettings.Any(o => o.Changed))
             {
                 if (!silent)
-                    CustomMessageBox.Show("No Changes to Write!");
+                    CustomMessageBox.Show(L10NU.GetString("No Changes to Write!"));
 
                 return;
             }
@@ -258,7 +258,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             if (!CheckConnected())
                 return;
 
-            var dialog = new ProgressReporterDialogue() { StartPosition = FormStartPosition.CenterScreen, Text = "Writing changes..." };
+            var dialog = new ProgressReporterDialogue() { StartPosition = FormStartPosition.CenterScreen, Text = L10NU.GetString("Writing changes...") };
 
             CancellationTokenSource cts = new CancellationTokenSource();
             var cancellationToken = cts.Token;
@@ -302,7 +302,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private void RefreshParameters()
         {
             if (osdSettings.Any(o => o.Changed)
-                && (int)DialogResult.No == CustomMessageBox.Show("This will reset your changes. Continue?", MessageBoxButtons: MessageBoxButtons.YesNo))
+                && (int)DialogResult.No == CustomMessageBox.Show(L10NU.GetString("This will reset your changes. Continue?"), MessageBoxButtons: MessageBoxButtons.YesNo))
                 return;
 
             if (!MainV2.comPort.BaseStream.IsOpen)

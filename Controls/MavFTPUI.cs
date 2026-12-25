@@ -72,7 +72,7 @@ namespace MissionPlanner.Controls
 
         private async void PopulateTreeView()
         {
-            toolStripStatusLabel1.Text = "Updating Folders";
+            toolStripStatusLabel1.Text = L10NU.GetString("Updating Folders");
             toolStripProgressBar1.ProgressBar.Style = ProgressBarStyle.Marquee;
 
             treeView1.BeginUpdate();
@@ -326,13 +326,13 @@ namespace MissionPlanner.Controls
 
         private async void DownloadToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            toolStripStatusLabel1.Text = "Download ";
+            toolStripStatusLabel1.Text = L10NU.GetString("Download ");
             var sfd = new FolderBrowserDialog();
             sfd.SelectedPath = Settings.GetUserDataDirectory();
             var dr = sfd.ShowDialog();
             foreach (ListViewItem listView1SelectedItem in listView1.SelectedItems)
             {
-                toolStripStatusLabel1.Text = "Download " + listView1SelectedItem.Text;
+                toolStripStatusLabel1.Text = L10NU.GetString("Download ") + listView1SelectedItem.Text;
                 if (dr == DialogResult.OK)
                 {
                     var path = treeView1.SelectedNode.FullPath + "/" + listView1SelectedItem.Text;
@@ -418,7 +418,7 @@ namespace MissionPlanner.Controls
 
         private async Task UploadFile(string ofdFileName)
         {
-            toolStripStatusLabel1.Text = "Upload " + Path.GetFileName(ofdFileName);
+            toolStripStatusLabel1.Text = L10NU.GetString("Upload ") + Path.GetFileName(ofdFileName);
             var fn = treeView1.SelectedNode.FullPath + "/" + Path.GetFileName(ofdFileName);
             ProgressReporterDialogue prd = new ProgressReporterDialogue();
             CancellationTokenSource cancel = new CancellationTokenSource();
@@ -473,7 +473,7 @@ namespace MissionPlanner.Controls
 
             foreach (ListViewItem listView1SelectedItem in listView1.SelectedItems)
             {
-                toolStripStatusLabel1.Text = "Delete " + listView1SelectedItem.Text;
+                toolStripStatusLabel1.Text = L10NU.GetString("Delete ") + listView1SelectedItem.Text;
                 ProgressReporterDialogue prd = new ProgressReporterDialogue();
                 CancellationTokenSource cancel = new CancellationTokenSource();
                 prd.doWorkArgs.CancelRequestChanged += (o, args) =>
@@ -559,7 +559,7 @@ namespace MissionPlanner.Controls
         private void NewFolderToolStripMenuItem_Click(object sender, EventArgs e)
         {
             string folder = "";
-            var dr = InputBox.Show("Folder Name", "Enter folder name", ref folder);
+            var dr = InputBox.Show(L10NU.GetString("Folder Name"), L10NU.GetString("Enter folder name"), ref folder);
             if (dr == DialogResult.OK)
             {
                 ProgressReporterDialogue prd = new ProgressReporterDialogue();
@@ -577,7 +577,7 @@ namespace MissionPlanner.Controls
                     if (!_mavftp.kCmdCreateDirectory(fullPath + "/" + folder,
                         cancel))
                     {
-                        CustomMessageBox.Show("Failed to create directory", Strings.ERROR);
+                        CustomMessageBox.Show(L10NU.GetString("Failed to create directory"), Strings.ERROR);
                     }
                 };
 
@@ -650,7 +650,7 @@ namespace MissionPlanner.Controls
 
         private void DownloadBurstToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            toolStripStatusLabel1.Text = "Download ";
+            toolStripStatusLabel1.Text = L10NU.GetString("Download ");
             var sfd = new FolderBrowserDialog();
             sfd.SelectedPath = Settings.GetUserDataDirectory();
             var dr = sfd.ShowDialog();
@@ -658,7 +658,7 @@ namespace MissionPlanner.Controls
             {
                 if (dr == DialogResult.OK)
                 {
-                    toolStripStatusLabel1.Text = "Download " + listView1SelectedItem.Text;
+                    toolStripStatusLabel1.Text = L10NU.GetString("Download ") + listView1SelectedItem.Text;
                     var path = treeView1.SelectedNode.FullPath + "/" + listView1SelectedItem.Text;
                     ProgressReporterDialogue prd = new ProgressReporterDialogue();
                     CancellationTokenSource cancel = new CancellationTokenSource();
@@ -732,33 +732,33 @@ namespace MissionPlanner.Controls
                 try
                 {
                     MavFtpDokan.Unmount(DefaultMountPoint);
-                    btnMountFuse.Text = "Mount as Drive";
-                    toolStripStatusLabel1.Text = "FUSE drive unmounted";
+                    btnMountFuse.Text = L10NU.GetString("Mount as Drive");
+                    toolStripStatusLabel1.Text = L10NU.GetString("FUSE drive unmounted");
                 }
                 catch (Exception ex)
                 {
                     log.Error("Unmount error", ex);
-                    CustomMessageBox.Show("Failed to unmount: " + ex.Message);
+                    CustomMessageBox.Show(L10NU.GetString("Failed to unmount: ") + ex.Message);
                 }
             }
             else
             {
                 // Ask user for mount point
                 string mountPoint = DefaultMountPoint;
-                var dr = InputBox.Show("Mount Point", "Enter drive letter or path (e.g. M:\\)", ref mountPoint);
+                var dr = InputBox.Show(L10NU.GetString("Mount Point"), L10NU.GetString("Enter drive letter or path (e.g. M:)"), ref mountPoint);
                 if (dr != DialogResult.OK)
                     return;
 
                 try
                 {
                     MavFtpDokan.Mount(_mavftp, mountPoint);
-                    btnMountFuse.Text = "Unmount Drive";
-                    toolStripStatusLabel1.Text = "FUSE drive mounted at " + mountPoint;
+                    btnMountFuse.Text = L10NU.GetString("Unmount Drive");
+                    toolStripStatusLabel1.Text = L10NU.GetString("FUSE drive mounted at ") + mountPoint;
                 }
                 catch (Exception ex)
                 {
                     log.Error("Mount error", ex);
-                    CustomMessageBox.Show("Failed to mount: " + ex.Message + "\n\nMake sure Dokan driver is installed.");
+                    CustomMessageBox.Show(L10NU.GetString("Failed to mount: ") + ex.Message + "\n\nMake sure Dokan driver is installed.");
                 }
             }
         }

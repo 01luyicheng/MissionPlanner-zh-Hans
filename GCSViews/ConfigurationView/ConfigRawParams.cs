@@ -217,7 +217,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 {
                     list += item + " ";
                 }
-                CustomMessageBox.Show("Missing " + missed + " params\n" + list, "No matching Params", MessageBoxButtons.OK);
+                CustomMessageBox.Show(L10NU.GetString("Missing ") + missed + L10NU.GetString(" params") + "\n" + list, L10NU.GetString("No matching Params"), MessageBoxButtons.OK);
             }
         }
 
@@ -316,7 +316,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 {
                     if (MainV2.comPort.BaseStream == null || !MainV2.comPort.BaseStream.IsOpen)
                     {
-                        CustomMessageBox.Show("Your are not connected", Strings.ERROR);
+                        CustomMessageBox.Show(L10NU.GetString("Your are not connected"), Strings.ERROR);
                         return;
                     }
 
@@ -380,13 +380,13 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             {
                 if (MainV2.comPort.MAV.cs.armed)
                 {
-                    CustomMessageBox.Show("The number of available parameters changed, until full param refresh is done, some parameters will not be available.", "Params");
+                    CustomMessageBox.Show(L10NU.GetString("The number of available parameters changed, until full param refresh is done, some parameters will not be available."), L10NU.GetString("Params"));
                     //Hack the number of reported params to keep params list available
                     MainV2.comPort.MAV.param.TotalReported = MainV2.comPort.MAV.param.TotalReceived;
                 }
                 else
                 {
-                    CustomMessageBox.Show("The number of available parameters changed. A full param refresh will be done to show all params.", "Params");
+                    CustomMessageBox.Show(L10NU.GetString("The number of available parameters changed. A full param refresh will be done to show all params."), L10NU.GetString("Params"));
                     //Click on refresh button
                     BUT_rerequestparams_Click(BUT_rerequestparams, null);
                 }
@@ -969,7 +969,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch (Exception ex)
             {
-                CustomMessageBox.Show("Failed to load file.\n" + ex);
+                CustomMessageBox.Show(L10NU.GetString("Failed to load file.") + "\n" + ex);
             }
         }
 
@@ -980,7 +980,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private void BUT_reset_params_Click(object sender, EventArgs e)
         {
             if (
-                CustomMessageBox.Show("Reset all parameters to default\nAre you sure!!", "Reset",
+                CustomMessageBox.Show(L10NU.GetString("Reset all parameters to default") + "\n" + L10NU.GetString("Are you sure!!"), L10NU.GetString("Reset"),
                     MessageBoxButtons.YesNo) == (int)DialogResult.Yes)
             {
                 try
@@ -1102,7 +1102,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 return;
             }
 
-            CustomMessageBox.Show("Parameters committed to non-volatile memory");
+            CustomMessageBox.Show(L10NU.GetString("Parameters committed to non-volatile memory"));
             return;
         }
 
@@ -1173,7 +1173,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             // (this is better than trying to cram the bitmask checkboxes into the small cell)
             if (bitmask.Count > 0)
             {
-                optionsControl = new MyButton() { Text = "Set Bitmask" };
+                optionsControl = new MyButton() { Text = L10NU.GetString("Set Bitmask") };
                 optionsControl.Click += (s, a) =>
                 {
                     var mcb = new MavlinkCheckBoxBitMask();

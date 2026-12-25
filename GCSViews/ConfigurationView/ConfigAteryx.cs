@@ -295,7 +295,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                 if ((MainV2.comPort.MAV.cs.airspeed > 7.0) || (MainV2.comPort.MAV.cs.groundspeed > 10.0))
                 {
-                    CustomMessageBox.Show("Unable - UAV airborne");
+                    CustomMessageBox.Show(L10NU.GetString("Unable - UAV airborne"));
                     ((Button)sender).Enabled = true;
                     return;
                 }
@@ -305,7 +305,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch
             {
-                CustomMessageBox.Show("The Command failed to execute");
+                CustomMessageBox.Show(L10NU.GetString("The Command failed to execute"));
             }
             ((Button)sender).Enabled = true;
         }
@@ -314,12 +314,12 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             try
             {
-                var dr = CustomMessageBox.Show("Reset Flash to Factory Defaults?", "Continue", MessageBoxButtons.YesNo);
+                var dr = CustomMessageBox.Show(L10NU.GetString("Reset Flash to Factory Defaults?"), L10NU.GetString("Continue"), MessageBoxButtons.YesNo);
                 if (dr == (int)DialogResult.Yes)
                 {
                     if ((MainV2.comPort.MAV.cs.airspeed > 7.0) || (MainV2.comPort.MAV.cs.groundspeed > 7.0))
                     {
-                        MessageBox.Show("Unable - UAV airborne");
+                        MessageBox.Show(L10NU.GetString("Unable - UAV airborne"));
                         ((Button)sender).Enabled = true;
                         return;
                     }
@@ -329,7 +329,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch
             {
-                CustomMessageBox.Show("The Command failed to execute");
+                CustomMessageBox.Show(L10NU.GetString("The Command failed to execute"));
             }
             ((Button)sender).Enabled = true;
         }

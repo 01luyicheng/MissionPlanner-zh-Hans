@@ -18,7 +18,7 @@ namespace MissionPlanner.Controls
 
             thisrelay = relay;
 
-            TXT_rcchannel.Text = "Relay " + (thisrelay+1).ToString();
+            TXT_rcchannel.Text = L10NU.GetString("Relay ") + (thisrelay+1).ToString();
 
             loadSettings();
 

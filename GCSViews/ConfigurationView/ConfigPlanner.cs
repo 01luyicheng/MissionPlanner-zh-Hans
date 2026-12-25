@@ -280,7 +280,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch (Exception ex)
             {
-                CustomMessageBox.Show("Camera Fail: " + ex.Message);
+                CustomMessageBox.Show(L10NU.GetString("Camera Fail: ") + ex.Message);
             }
         }
 
@@ -326,7 +326,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch (Exception ex)
             {
-                CustomMessageBox.Show("Can not add video source\n" + ex);
+                CustomMessageBox.Show(L10NU.GetString("Can not add video source") + "\n" + ex);
                 return;
             }
 
@@ -338,7 +338,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             var videoStreamConfig = o as IAMStreamConfig;
             if (videoStreamConfig == null)
             {
-                CustomMessageBox.Show("Failed to get IAMStreamConfig");
+                CustomMessageBox.Show(L10NU.GetString("Failed to get IAMStreamConfig"));
                 return;
             }
 
@@ -505,7 +505,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch
             {
-                CustomMessageBox.Show("Error: getting param list");
+                CustomMessageBox.Show(L10NU.GetString("Error: getting param list"));
             }
 
 
@@ -536,7 +536,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (Settings.Instance["speechbatteryvolt"] != null)
                     speechstring = Settings.Instance["speechbatteryvolt"].ToString();
                 if (DialogResult.Cancel ==
-                    InputBox.Show("Battery Level", "What Voltage do you want to warn at?", ref speechstring))
+                    InputBox.Show(L10NU.GetString("Battery Level"), L10NU.GetString("What Voltage do you want to warn at?"), ref speechstring))
                     return;
                 Settings.Instance["speechbatteryvolt"] = speechstring;
 
@@ -544,7 +544,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (Settings.Instance["speechbatterypercent"] != null)
                     speechstring = Settings.Instance["speechbatterypercent"].ToString();
                 if (DialogResult.Cancel ==
-                    InputBox.Show("Battery Level", "What percentage do you want to warn at?", ref speechstring))
+                    InputBox.Show(L10NU.GetString("Battery Level"), L10NU.GetString("What percentage do you want to warn at?"), ref speechstring))
                     return;
                 Settings.Instance["speechbatterypercent"] = speechstring;
             }
@@ -678,7 +678,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (Settings.Instance["speechaltheight"] != null)
                     speechstring = Settings.Instance["speechaltheight"].ToString();
                 if (DialogResult.Cancel ==
-                    InputBox.Show("Min Alt", "What altitude do you want to warn at? (relative to home)",
+                    InputBox.Show(L10NU.GetString("Min Alt"), L10NU.GetString("What altitude do you want to warn at? (relative to home)"),
                         ref speechstring))
                     return;
                 Settings.Instance["speechaltheight"] = (double.Parse(speechstring) / CurrentState.multiplieralt).ToString();
@@ -801,7 +801,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             ThemeManager.LoadTheme(CMB_theme.Text);
             ThemeManager.ApplyThemeTo(MainV2.instance);
-            CustomMessageBox.Show("You may need to select another tab or restart to see the full effect.");
+            CustomMessageBox.Show(L10NU.GetString("You may need to select another tab or restart to see the full effect."));
         }
 
         private void BUT_themecustom_Click(object sender, EventArgs e)
@@ -869,7 +869,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 // keep this one local
                 string pw = "";
 
-                InputBox.Show("Enter Password", "Please enter a password", ref pw, true);
+                InputBox.Show(L10NU.GetString("Enter Password"), L10NU.GetString("Please enter a password"), ref pw, true);
 
                 Password.EnterPassword(pw);
             }
@@ -887,7 +887,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (Settings.Instance["speechlowgroundspeed"] != null)
                     speechstring = Settings.Instance["speechlowgroundspeed"];
                 if (DialogResult.Cancel ==
-                    InputBox.Show("Ground Speed", "What do you want it to say?", ref speechstring))
+                    InputBox.Show(L10NU.GetString("Ground Speed"), L10NU.GetString("What do you want it to say?"), ref speechstring))
                     return;
                 Settings.Instance["speechlowgroundspeed"] = speechstring;
 
@@ -895,14 +895,14 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (Settings.Instance["speechlowgroundspeedtrigger"] != null)
                     speechstring = Settings.Instance["speechlowgroundspeedtrigger"];
                 if (DialogResult.Cancel ==
-                    InputBox.Show("speed trigger", "What speed do you want to warn at (m/s)?", ref speechstring))
+                    InputBox.Show(L10NU.GetString("speed trigger"), L10NU.GetString("What speed do you want to warn at (m/s)?"), ref speechstring))
                     return;
                 Settings.Instance["speechlowgroundspeedtrigger"] = speechstring;
 
                 speechstring = "Low Air Speed {asp}";
                 if (Settings.Instance["speechlowairspeed"] != null)
                     speechstring = Settings.Instance["speechlowairspeed"];
-                if (DialogResult.Cancel == InputBox.Show("Air Speed", "What do you want it to say?", ref speechstring))
+                if (DialogResult.Cancel == InputBox.Show(L10NU.GetString("Air Speed"), L10NU.GetString("What do you want it to say?"), ref speechstring))
                     return;
                 Settings.Instance["speechlowairspeed"] = speechstring;
 
@@ -910,7 +910,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (Settings.Instance["speechlowairspeedtrigger"] != null)
                     speechstring = Settings.Instance["speechlowairspeedtrigger"];
                 if (DialogResult.Cancel ==
-                    InputBox.Show("speed trigger", "What speed do you want to warn at (m/s)?", ref speechstring))
+                    InputBox.Show(L10NU.GetString("speed trigger"), L10NU.GetString("What speed do you want to warn at (m/s)?"), ref speechstring))
                     return;
                 Settings.Instance["speechlowairspeedtrigger"] = speechstring;
             }
@@ -932,7 +932,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 var server = "https://api.adsb.lol/"; // default to adsb.lol
                 if (Settings.Instance["adsbserver"] != null)
                     server = Settings.Instance["adsbserver"];
-                if (DialogResult.Cancel == InputBox.Show("ADSB Server", "Server IP or API base URL (see https://ardupilot.org/planner/docs/common-adsb.html)", ref server))
+                if (DialogResult.Cancel == InputBox.Show(L10NU.GetString("ADSB Server"), L10NU.GetString("Server IP or API base URL (see https://ardupilot.org/planner/docs/common-adsb.html)"), ref server))
                     return;
                 // Strip ending slash off server
                 if (server.EndsWith("/"))
@@ -945,7 +945,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     var port = "30003";
                     if (Settings.Instance["adsbport"] != null)
                         port = Settings.Instance["adsbport"];
-                    if (DialogResult.Cancel == InputBox.Show("Server port", "Server port?", ref port))
+                    if (DialogResult.Cancel == InputBox.Show(L10NU.GetString("Server port"), L10NU.GetString("Server port?"), ref port))
                         return;
                     Settings.Instance["adsbport"] = port;
                 }

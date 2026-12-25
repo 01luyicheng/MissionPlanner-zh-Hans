@@ -133,14 +133,14 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             if (prop_size <= 0 )
             {
 
-                CustomMessageBox.Show("Prop size must be larger than zero.", "ERROR!");
+                CustomMessageBox.Show(L10NU.GetString("Prop size must be larger than zero."), L10NU.GetString("ERROR!"));
                 return;
 
             }
 
             if (batt_cells < 1)
             {
-                CustomMessageBox.Show("Battery cell count must be at least 1.", "ERROR!");
+                CustomMessageBox.Show(L10NU.GetString("Battery cell count must be at least 1."), L10NU.GetString("ERROR!"));
                 return;
             }
 
@@ -231,7 +231,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             ThemeManager.ApplyThemeTo(paramCompareForm);
 
             MissionPlanner.Controls.MyButton button = paramCompareForm.Controls.Find("BUT_save", true).FirstOrDefault() as MissionPlanner.Controls.MyButton;
-            button.Text = "Write to FC";
+            button.Text = L10NU.GetString("Write to FC");
             paramCompareForm.StartPosition = FormStartPosition.CenterParent;
             paramCompareForm.ShowDialog();
 
@@ -243,7 +243,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     ? "\tSet " + position_prefix + "_D_ACC_P to 0.1*MOT_THST_HOVER\r\n\tSet " + position_prefix + "_D_ACC_I to 0.2*MOT_THST_HOVER"
                     : "\tSet " + position_prefix + "_ACCZ_P to MOT_THST_HOVER\r\n\tSet " + position_prefix + "_ACCZ_I to 2*MOT_THST_HOVER";
                 hoverGuidance = hoverGuidance.Replace("MOT_THST_HOVER", mot_prefix + "_THST_HOVER");
-                CustomMessageBox.Show("Initial Parameters successfully updated.\r\nCheck parameters before flight!\r\n\r\nAfter test flight (land and disarm first):\r\n\tSet " + atc_prefix + "_THR_MIX_MAN to 0.5\r\n" + hoverGuidance + "\r\n\r\nHappy flying!", "Initial parameter calculator");
+                CustomMessageBox.Show(L10NU.GetString("Initial Parameters successfully updated.") + "\r\n" + L10NU.GetString("Check parameters before flight!") + "\r\n\r\n" + L10NU.GetString("After test flight (land and disarm first):") + "\r\n\t" + L10NU.GetString("Set ") + atc_prefix + L10NU.GetString("_THR_MIX_MAN to 0.5") + "\r\n" + hoverGuidance + "\r\n\r\n" + L10NU.GetString("Happy flying!"), L10NU.GetString("Initial parameter calculator"));
             }
 
             }

@@ -224,7 +224,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                         "CAN_SLCAN_CPORT", canport, true);
                     if (cport == 0)
                     {
-                        CustomMessageBox.Show("Reboot required" + " after setting CPORT. Please reboot!",
+                        CustomMessageBox.Show(L10NU.GetString("Reboot required") + L10NU.GetString(" after setting CPORT. Please reboot!"),
                             Strings.ERROR);
                         return;
                     }
@@ -517,7 +517,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     can.NodeInfo[nodeID].hardware_version.major + "." + can.NodeInfo[nodeID].hardware_version.minor,
                     CultureInfo.InvariantCulture);
 
-            if (CustomMessageBox.Show("Do you want to search the internet for an update?", "Update",
+            if (CustomMessageBox.Show(L10NU.GetString("Do you want to search the internet for an update?"), L10NU.GetString("Update"),
                     CustomMessageBox.MessageBoxButtons.YesNo) == CustomMessageBox.DialogResult.Yes)
             {
                 var url = can.LookForUpdate(devicename, hwversion, beta);
@@ -751,7 +751,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
 
             var port = 500;
-            if (InputBox.Show("Enter TCP Port", "Enter TCP Port", ref port) == DialogResult.OK)
+            if (InputBox.Show(L10NU.GetString("Enter TCP Port"), "Enter TCP Port", ref port) == DialogResult.OK)
             {
                 menu_passthrough.Checked = true;
 
@@ -919,7 +919,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             var paneltop = new Panel() { Width = (int)(320 * 2.3), Height = 600 };
 
-            var panel = new FlowLayoutPanel() { Text = "DroneCAN Messages", AutoScroll = true, Dock = DockStyle.Fill };
+            var panel = new FlowLayoutPanel() { Text = L10NU.GetString("DroneCAN Messages"), AutoScroll = true, Dock = DockStyle.Fill };
 
             paneltop.Controls.Add(panel);
 
@@ -1006,12 +1006,12 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             var baudrate = 230400;
             var target_node =
                 byte.Parse(myDataGridView1.CurrentRow.Cells[iDDataGridViewTextBoxColumn.Index].Value.ToString());
-            if (InputBox.Show("Enter TCP Port", "Enter TCP Port", ref port) != DialogResult.OK)
+            if (InputBox.Show(L10NU.GetString("Enter TCP Port"), "Enter TCP Port", ref port) != DialogResult.OK)
             {
                 return;
             }
 
-            if (InputBox.Show("Enter Baudrate", "Enter Baudrate", ref baudrate) != DialogResult.OK)
+            if (InputBox.Show(L10NU.GetString("Enter Baudrate"), "Enter Baudrate", ref baudrate) != DialogResult.OK)
             {
                 return;
             }
@@ -1512,7 +1512,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         {
             if (inter == null)
             {
-                CustomMessageBox.Show("No network interfaces found");
+                CustomMessageBox.Show(L10NU.GetString("No network interfaces found"));
                 return;
             }
             BusInUse = bus;
@@ -1521,7 +1521,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             var p = inter.Supports(NetworkInterfaceComponent.IPv4) ? inter.GetIPProperties().GetIPv4Properties() : null;
             if (p == null)
             {
-                CustomMessageBox.Show("No IPv4 properties found");
+                CustomMessageBox.Show(L10NU.GetString("No IPv4 properties found"));
                 return;
             }
 
@@ -1648,7 +1648,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
             if (selected == null)
             {
-                CustomMessageBox.Show("Please select an interface type");
+                CustomMessageBox.Show(L10NU.GetString("Please select an interface type"));
                 return;
             }
 

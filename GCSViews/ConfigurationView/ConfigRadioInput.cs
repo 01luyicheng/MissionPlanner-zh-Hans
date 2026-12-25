@@ -324,11 +324,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             else
             {
-                CustomMessageBox.Show("Bad channel 1 input, canceling");
+                CustomMessageBox.Show(L10NU.GetString("Bad channel 1 input, canceling"));
                 return;
             }
 
-            CustomMessageBox.Show("Ensure all your sticks are centered and throttle is down, and click ok to continue");
+            CustomMessageBox.Show(L10NU.GetString("Ensure all your sticks are centered and throttle is down, and click ok to continue"));
 
             MainV2.comPort.MAV.cs.UpdateCurrentSettings(currentStateBindingSource.UpdateDataSource(MainV2.comPort.MAV.cs), true, MainV2.comPort);
 
@@ -379,7 +379,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 catch
                 {
                     if (MainV2.comPort.MAV.param.ContainsKey("RC" + (a + 1).ToString("0") + "_MIN"))
-                        CustomMessageBox.Show("Failed to set Channel " + (a + 1));
+                        CustomMessageBox.Show(L10NU.GetString("Failed to set Channel ") + (a + 1));
                 }
 
                 data = data + "CH" + (a + 1) + " " + rcmin[a] + " | " + rcmax[a] + "\n";
@@ -459,11 +459,11 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 try
                 {
                     MainV2.comPort.setParam(MainV2.comPort.sysidcurrent, (byte)MainV2.comPort.compidcurrent, "SWITCH_ENABLE", 0);
-                    CustomMessageBox.Show("Disabled Dip Switchs");
+                    CustomMessageBox.Show(L10NU.GetString("Disabled Dip Switchs"));
                 }
                 catch
                 {
-                    CustomMessageBox.Show("Error Disableing Dip Switch");
+                    CustomMessageBox.Show(L10NU.GetString("Error Disableing Dip Switch"));
                 }
             }
         }

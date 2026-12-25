@@ -108,7 +108,7 @@ namespace MissionPlanner.Controls
         {
             Camera = camera;
             target = camera.MavState ?? throw new ArgumentException("Camera is not connected");
-            Text = "Custom Settings";
+            Text = L10NU.GetString("Custom Settings");
             Size = new Size(780, 650);
             MinimumSize = new Size(600, 350);
             StartPosition = FormStartPosition.CenterParent;
@@ -148,7 +148,7 @@ namespace MissionPlanner.Controls
             refresh.Enabled = false;
             settings.Enabled = false;
             session = null;
-            status.Text = "Requesting camera information…";
+            status.Text = L10NU.GetString("Requesting camera information…");
             var cancel = new CancellationTokenSource();
             download = cancel;
             try
@@ -166,7 +166,7 @@ namespace MissionPlanner.Controls
                 definitionUri = uri;
                 definitionVersion = info.cam_definition_version;
                 if (uri.Length == 0) throw new InvalidOperationException("Camera does not advertise a custom settings definition");
-                status.Text = "Loading camera definition…";
+                status.Text = L10NU.GetString("Loading camera definition…");
                 IProgress<string> progress = new Progress<string>(message =>
                 {
                     if (!closed && ReferenceEquals(download, cancel)) status.Text = message;
@@ -182,14 +182,14 @@ namespace MissionPlanner.Controls
                 session = new CameraSettingsSession(definition, (byte)target.sysid, target.compid,
                     packet => target.parent.sendPacket(packet, target.sysid, target.compid));
                 BuildRows();
-                Text = "Custom Settings — " + definition.Model + " (" + target.sysid + ":" + target.compid + ")";
+                Text = L10NU.GetString("Custom Settings — ") + definition.Model + " (" + target.sysid + ":" + target.compid + ")";
                 session.RequestAll(DateTime.UtcNow);
                 settings.Enabled = true;
                 UpdateRows();
             }
             catch (Exception ex)
             {
-                if (!closed) status.Text = "Could not load custom settings: " + ex.Message + ". Use Refresh to retry.";
+                if (!closed) status.Text = L10NU.GetString("Could not load custom settings: ") + ex.Message + L10NU.GetString(". Use Refresh to retry.");
             }
             finally
             {
@@ -354,7 +354,7 @@ namespace MissionPlanner.Controls
                     UpdateRows();
                 }
             }
-            catch (Exception ex) { status.Text = "Camera settings: " + ex.Message; }
+            catch (Exception ex) { status.Text = L10NU.GetString("Camera settings: ") + ex.Message; }
         }
 
         private void UpdateRows()

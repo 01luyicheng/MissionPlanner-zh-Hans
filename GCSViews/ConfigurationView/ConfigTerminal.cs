@@ -275,7 +275,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 {
                     comPort.Write(new byte[] { (byte)e.KeyChar }, 0, 1);
                 }
-                catch { MessageBox.Show("Error writing to com port"); }
+                catch { MessageBox.Show(L10NU.GetString("Error writing to com port")); }
             }
             e.Handled = true;*/
         }
@@ -732,7 +732,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 term = new SSHTerminal(TXT_terminal);
                 SSHTerminal = true;
                 string ip = "";
-                InputBox.Show("SSH Remote", "Enter IP:port", ref ip);
+                InputBox.Show(L10NU.GetString("SSH Remote"), L10NU.GetString("Enter IP:port"), ref ip);
                 term.SSH_ConnectionInfo(ip);
             }
         }

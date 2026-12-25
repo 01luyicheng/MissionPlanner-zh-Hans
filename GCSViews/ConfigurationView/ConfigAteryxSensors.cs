@@ -47,7 +47,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                 if ((MainV2.comPort.MAV.cs.airspeed > 7.0) || (MainV2.comPort.MAV.cs.groundspeed > 10.0))
                 {
-                    MessageBox.Show("Unable - UAV airborne");
+                    MessageBox.Show(L10NU.GetString("Unable - UAV airborne"));
                     ((Button)sender).Enabled = true;
                     return;
                 }
@@ -56,7 +56,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch
             {
-                MessageBox.Show("Failed to Zero Attitude");
+                MessageBox.Show(L10NU.GetString("Failed to Zero Attitude"));
             }
             ((Button)sender).Enabled = true;
         }
@@ -69,7 +69,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
                 if ((MainV2.comPort.MAV.cs.airspeed > 7.0) || (MainV2.comPort.MAV.cs.groundspeed > 10.0))
                 {
-                    MessageBox.Show("Unable - UAV airborne");
+                    MessageBox.Show(L10NU.GetString("Unable - UAV airborne"));
                     ((Button)sender).Enabled = true;
                     return;
                 }
@@ -79,7 +79,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch
             {
-                MessageBox.Show("The Command failed to execute");
+                MessageBox.Show(L10NU.GetString("The Command failed to execute"));
             }
             ((Button)sender).Enabled = true;
         }

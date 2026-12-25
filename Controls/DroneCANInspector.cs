@@ -77,7 +77,7 @@ namespace MissionPlanner.Controls
                 else
                 {
                     sysidnode = sysidnodes.First();
-                    sysidnode.Text = "ID " + dronecanMessage.frame.SourceNode + " - " + can.GetNodeName(dronecanMessage.frame.SourceNode) + " " + pktinspect
+                    sysidnode.Text = L10NU.GetString("ID ") + dronecanMessage.frame.SourceNode + L10NU.GetString(" - ") + can.GetNodeName(dronecanMessage.frame.SourceNode) + " " + pktinspect
                         .SeenBps(dronecanMessage.frame.SourceNode, 0)
                         .ToString("~0Bps");
                 }
@@ -244,7 +244,7 @@ namespace MissionPlanner.Controls
             this.but_graphit.Name = "but_graphit";
             this.but_graphit.Size = new System.Drawing.Size(75, 23);
             this.but_graphit.TabIndex = 4;
-            this.but_graphit.Text = "Graph It";
+            this.but_graphit.Text = L10NU.GetString("Graph It");
             this.but_graphit.UseVisualStyleBackColor = true;
             this.but_graphit.Click += new System.EventHandler(this.but_graphit_Click);
             // 
@@ -265,7 +265,7 @@ namespace MissionPlanner.Controls
             this.Controls.Add(this.but_graphit);
             this.Controls.Add(this.groupBox1);
             this.Name = "UAVCANInspector";
-            this.Text = "UAVCAN Inspector";
+            this.Text = L10NU.GetString("UAVCAN Inspector");
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MAVLinkInspector_FormClosing);
             this.groupBox1.ResumeLayout(false);
             this.ResumeLayout(false);

@@ -71,7 +71,7 @@ namespace MissionPlanner.Controls
                 buttonColumn = new DataGridViewButtonColumn();
                 buttonColumn.HeaderText = "";
                 //buttonColumn.Name = "Status Request";
-                buttonColumn.Text = "Remove 30+days";
+                buttonColumn.Text = MissionPlanner.Utilities.L10NU.GetString("Remove 30+days");
                 buttonColumn.UseColumnTextForButtonValue = true;
 
                 myDataGridView1.Columns.Add(buttonColumn);
@@ -82,7 +82,7 @@ namespace MissionPlanner.Controls
                 buttonColumn2 = new DataGridViewButtonColumn();
                 buttonColumn2.HeaderText = "";
                 //buttonColumn.Name = "Status Request";
-                buttonColumn2.Text = "Remove All";
+                buttonColumn2.Text = MissionPlanner.Utilities.L10NU.GetString("Remove All");
                 buttonColumn2.UseColumnTextForButtonValue = true;
 
                 myDataGridView1.Columns.Add(buttonColumn2);
@@ -104,7 +104,7 @@ namespace MissionPlanner.Controls
                 var removed = ((PureImageCache) MyImageCache.Instance).DeleteOlderThan(DateTime.Now.AddDays(-30),
                     GMapProviders.List.First(a => a.Name == dir).DbId);
 
-                CustomMessageBox.Show("Removed " + removed + " images");
+                CustomMessageBox.Show(MissionPlanner.Utilities.L10NU.GetString("Removed ") + removed + MissionPlanner.Utilities.L10NU.GetString(" images"));
 
                 Activate();
             }
@@ -116,7 +116,7 @@ namespace MissionPlanner.Controls
                 var removed = ((PureImageCache) MyImageCache.Instance).DeleteOlderThan(DateTime.Now.AddDays(0),
                     GMapProviders.List.First(a => a.Name == dir).DbId);
 
-                CustomMessageBox.Show("Removed " + removed + " images");
+                CustomMessageBox.Show(MissionPlanner.Utilities.L10NU.GetString("Removed ") + removed + MissionPlanner.Utilities.L10NU.GetString(" images"));
 
                 Activate();
             }

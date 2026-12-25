@@ -44,7 +44,7 @@ namespace MissionPlanner.Controls
 
             InitializeComponent();
 
-            this.Text = "UAVCAN Params - " + node;
+            this.Text = L10NU.GetString("UAVCAN Params - ") + node;
 
             Params.CellValidating += CellValidatingEvtHdlr;
         }
@@ -244,7 +244,7 @@ namespace MissionPlanner.Controls
                 //If it's the value column, but the new value isn't in min-to-max range...
                 if (GetIsValue(e) && !GetIsInRange(e))
                 {
-                    CustomMessageBox.Show("Invalid value \"" + Params.EditingControl.Text + "\"");
+                    CustomMessageBox.Show(L10NU.GetString("Invalid value ") + Params.EditingControl.Text + "”");
                     //Replace the editor's text with the existing cell text.
                     Params.EditingControl.Text = Params[e.ColumnIndex, e.RowIndex].Value.ToString();
                 }
@@ -259,7 +259,7 @@ namespace MissionPlanner.Controls
             try
             {
                 if (!_can.SaveConfig(_node))
-                    CustomMessageBox.Show("Failed to save");
+                    CustomMessageBox.Show(L10NU.GetString("Failed to save"));
             }
             catch
             {
@@ -267,7 +267,7 @@ namespace MissionPlanner.Controls
                 return;
             }
 
-            CustomMessageBox.Show("Parameters committed to non-volatile memory");
+            CustomMessageBox.Show(L10NU.GetString("Parameters committed to non-volatile memory"));
             return;
         }
 
@@ -348,7 +348,7 @@ namespace MissionPlanner.Controls
         private void BUT_reset_params_Click(object sender, EventArgs e)
         {
             if (
-                CustomMessageBox.Show("Reset all parameters to default\nAre you sure!!", "Reset",
+                CustomMessageBox.Show(L10NU.GetString("Reset all parameters to default") + "\n" + L10NU.GetString("Are you sure!!"), L10NU.GetString("Reset"),
                     MessageBoxButtons.YesNo) == (int)DialogResult.Yes)
             {
                 try
@@ -459,16 +459,16 @@ namespace MissionPlanner.Controls
                 {
                     log.Error(ex);
                     failed++;
-                    CustomMessageBox.Show("Set " + value + " Failed " + ex.ToString());
+                    CustomMessageBox.Show(L10NU.GetString("Set ") + value + L10NU.GetString(" Failed ") + ex.ToString());
                 }
             }
 
             _can.SaveConfig(_node);
 
             if (failed > 0)
-                CustomMessageBox.Show("Some Parameters Failed to be saved.", "Saved");
+                CustomMessageBox.Show(L10NU.GetString("Some Parameters Failed to be saved."), L10NU.GetString("Saved"));
             else
-                CustomMessageBox.Show("Parameters successfully saved.", "Saved");
+                CustomMessageBox.Show(L10NU.GetString("Parameters successfully saved."), L10NU.GetString("Saved"));
         }
 
         private void chk_modified_CheckedChanged(object sender, EventArgs e)
@@ -578,7 +578,7 @@ namespace MissionPlanner.Controls
                 {
                     list += item + " ";
                 }
-                CustomMessageBox.Show("Missing " + missed + " params\n" + list, "No matching Params", MessageBoxButtons.OK);
+                CustomMessageBox.Show(L10NU.GetString("Missing ") + missed + L10NU.GetString(" params") + "\n" + list, L10NU.GetString("No matching Params"), MessageBoxButtons.OK);
             }
         }
         private void OnParamsOnSortCompare(object sender, DataGridViewSortCompareEventArgs args)

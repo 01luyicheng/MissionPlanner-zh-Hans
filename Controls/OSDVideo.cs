@@ -279,7 +279,7 @@ namespace MissionPlanner.Controls
             }
             else
             {
-                MessageBox.Show("File does not exist");
+                MessageBox.Show(MissionPlanner.Utilities.L10NU.GetString("File does not exist"));
             }
         }
 
@@ -296,7 +296,7 @@ namespace MissionPlanner.Controls
                 }
                 catch
                 {
-                    CustomMessageBox.Show("Log Can not be opened. Are you still connected?");
+                    CustomMessageBox.Show(MissionPlanner.Utilities.L10NU.GetString("Log Can not be opened. Are you still connected?"));
                     return;
                 }
                 mine.logreadmode = true;
@@ -810,7 +810,7 @@ namespace MissionPlanner.Controls
         {
             hud1.Invalidate();
 
-            label1.Text = "time offset in seconds " + trackBar1.Value;
+            label1.Text = MissionPlanner.Utilities.L10NU.GetString("time offset in seconds ") + trackBar1.Value;
 
             saveconfig();
         }

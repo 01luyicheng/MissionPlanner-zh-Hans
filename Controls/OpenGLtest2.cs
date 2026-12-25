@@ -1067,7 +1067,7 @@ namespace MissionPlanner.Controls
             this.chk_locktomav.Name = "chk_locktomav";
             this.chk_locktomav.Size = new System.Drawing.Size(88, 17);
             this.chk_locktomav.TabIndex = 2;
-            this.chk_locktomav.Text = "Lock to MAV";
+            this.chk_locktomav.Text = L10NU.GetString("Lock to MAV");
             this.chk_locktomav.UseVisualStyleBackColor = true;
             //
             // timer1

@@ -67,7 +67,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 }
                 catch
                 {
-                    CustomMessageBox.Show("Compassmot requires AC 3.2+", Strings.ERROR);
+                    CustomMessageBox.Show(L10NU.GetString("Compassmot requires AC 3.2+"), Strings.ERROR);
                 }
                 incompassmot = true;
             }
@@ -121,10 +121,10 @@ namespace MissionPlanner.GCSViews.ConfigurationView
         private void setupgraph()
         {
             zedGraphControl1.GraphPane.YAxis.Title.IsVisible = true;
-            zedGraphControl1.GraphPane.YAxis.Title.Text = "Interference %";
+            zedGraphControl1.GraphPane.YAxis.Title.Text = L10NU.GetString("Interference %");
             zedGraphControl1.GraphPane.Title.IsVisible = true;
-            zedGraphControl1.GraphPane.Title.Text = "Compass Motor Calibration";
-            zedGraphControl1.GraphPane.XAxis.Title.Text = "Throttle %";
+            zedGraphControl1.GraphPane.Title.Text = L10NU.GetString("Compass Motor Calibration");
+            zedGraphControl1.GraphPane.XAxis.Title.Text = L10NU.GetString("Throttle %");
 
             zedGraphControl1.GraphPane.Y2Axis.Title.IsVisible = true;
             zedGraphControl1.GraphPane.Y2Axis.Title.Text = "Amps";

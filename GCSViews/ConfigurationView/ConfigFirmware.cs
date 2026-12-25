@@ -613,7 +613,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch
             {
-                CustomMessageBox.Show("Can not open url https://firmware.ardupilot.org/", Strings.ERROR);
+                CustomMessageBox.Show(L10NU.GetString("Can not open url https://firmware.ardupilot.org/"), Strings.ERROR);
             }
         }
 
@@ -626,7 +626,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 if (MainV2.comPort.BaseStream.IsOpen)
                 {
                     MainV2.comPort.doReboot(true, false);
-                    CustomMessageBox.Show("Please ignore the unplug and plug back in when uploading flight firmware.");
+                    CustomMessageBox.Show(L10NU.GetString("Please ignore the unplug and plug back in when uploading flight firmware."));
                 }
                 else
                 {
@@ -635,7 +635,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch
             {
-                CustomMessageBox.Show("Failed to connect and send the reboot command", Strings.ERROR);
+                CustomMessageBox.Show(L10NU.GetString("Failed to connect and send the reboot command"), Strings.ERROR);
             }
         }
 

@@ -48,7 +48,7 @@ namespace MissionPlanner.Controls
 
         private async void PopulateTreeView()
         {
-            toolStripStatusLabel1.Text = "Updating Folders";
+            toolStripStatusLabel1.Text = L10NU.GetString("Updating Folders");
 
             treeView1.BeginUpdate();
 
@@ -236,7 +236,7 @@ namespace MissionPlanner.Controls
         {
             foreach (ListViewItem listView1SelectedItem in listView1.SelectedItems)
             {
-                toolStripStatusLabel1.Text = "Download " + listView1SelectedItem.Text;
+                toolStripStatusLabel1.Text = L10NU.GetString("Download ") + listView1SelectedItem.Text;
                 SaveFileDialog sfd = new SaveFileDialog();
                 sfd.FileName = listView1SelectedItem.Text;
                 sfd.RestoreDirectory = true;
@@ -297,7 +297,7 @@ namespace MissionPlanner.Controls
 
         private async Task UploadFile(string ofdFileName)
         {
-            toolStripStatusLabel1.Text = "Upload " + Path.GetFileName(ofdFileName);
+            toolStripStatusLabel1.Text = L10NU.GetString("Upload ") + Path.GetFileName(ofdFileName);
             var fn = treeView1.SelectedNode.FullPath + "/" + Path.GetFileName(ofdFileName);
             ProgressReporterDialogue prd = new ProgressReporterDialogue();
             CancellationTokenSource cancel = new CancellationTokenSource();
@@ -330,7 +330,7 @@ namespace MissionPlanner.Controls
         {
             foreach (ListViewItem listView1SelectedItem in listView1.SelectedItems)
             {
-                toolStripStatusLabel1.Text = "Delete " + listView1SelectedItem.Text;
+                toolStripStatusLabel1.Text = L10NU.GetString("Delete ") + listView1SelectedItem.Text;
                 //var success = _mavftp.kCmdRemoveFile(((DirectoryInfo)listView1SelectedItem.Tag).FullName + "/" + listView1SelectedItem.Text);
             }
 
@@ -360,7 +360,7 @@ namespace MissionPlanner.Controls
         private void NewFolderToolStripMenuItem_Click(object sender, EventArgs e)
         {
             string folder = "";
-            var dr = InputBox.Show("Folder Name", "Enter folder name", ref folder);
+            var dr = InputBox.Show(L10NU.GetString("Folder Name"), L10NU.GetString("Enter folder name"), ref folder);
             //if (dr == DialogResult.OK)
             // _mavftp.kCmdCreateDirectory(treeView1.SelectedNode.FullPath + "/" + folder);
 
