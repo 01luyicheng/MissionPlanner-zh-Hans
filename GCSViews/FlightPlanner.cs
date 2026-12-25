@@ -3661,7 +3661,7 @@ namespace MissionPlanner.GCSViews
             PointLatLngAlt lastpnt = null;
 
             string maxzoomstring = "20";
-            if (InputBox.Show("max zoom", "Enter the max zoom to prefetch to.", ref maxzoomstring) != DialogResult.OK)
+            if (InputBox.Show(L10NU.GetString("max zoom", "max zoom"), "Enter the max zoom to prefetch to.", ref maxzoomstring) != DialogResult.OK)
                 return;
 
             int maxzoom = 20;
@@ -6218,7 +6218,7 @@ namespace MissionPlanner.GCSViews
         public void rotateMapToolStripMenuItem_Click(object sender, EventArgs e)
         {
             string heading = "0";
-            if (DialogResult.Cancel == InputBox.Show("Rotate map to heading", "Enter new UP heading", ref heading))
+            if (DialogResult.Cancel == InputBox.Show(L10NU.GetString("Rotate map to heading", "Rotate map to heading"), "Enter new UP heading", ref heading))
                 return;
             float ans = 0;
             if (float.TryParse(heading, out ans))
@@ -7195,9 +7195,9 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
             string text = "";
             InputBox.Show("Enter String", "Enter String (requires 1CamBam_Stick_3 font)", ref text);
             string size = "5";
-            InputBox.Show("Enter size", "Enter size", ref size);
+            InputBox.Show(L10NU.GetString("Enter size", "Enter size"), "Enter size", ref size);
             string rotation = "0";
-            InputBox.Show("Enter rotation", "Enter rotation", ref rotation);
+            InputBox.Show(L10NU.GetString("Enter rotation", "Enter rotation"), "Enter rotation", ref rotation);
 
             using (Font font = new System.Drawing.Font("1CamBam_Stick_3", float.Parse(size) * 1.35f, FontStyle.Regular))
             using (GraphicsPath gp = new GraphicsPath())
@@ -8326,7 +8326,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
                 string url = "";
                 if (Settings.Instance["WMSserver"] != null)
                     url = Settings.Instance["WMSserver"];
-                if (DialogResult.Cancel == InputBox.Show("WMS Server", "Enter the WMS server URL", ref url))
+                if (DialogResult.Cancel == InputBox.Show(L10NU.GetString("WMS Server", "WMS Server"), "Enter the WMS server URL", ref url))
                     return;
 
                 // Build get capability request.
@@ -8344,7 +8344,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
                 string url = "";
                 if (Settings.Instance["WMSTserver"] != null)
                     url = Settings.Instance["WMSTserver"];
-                if (DialogResult.Cancel == InputBox.Show("WMST Server", "Enter the WMST server URL", ref url))
+                if (DialogResult.Cancel == InputBox.Show(L10NU.GetString("WMST Server", "WMST Server"), "Enter the WMST server URL", ref url))
                     return;
 
 
@@ -8355,7 +8355,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
                 string szUserSelection = Settings.Instance["WMSTLayer"];
                 int c=0;
                 if (DialogResult.Cancel ==
-                    InputBox.Show("WMTS Server",
+                    InputBox.Show(L10NU.GetString("WMTS Server", "WMTS Server"),
                         "The following layers were detected:\n " + WMTSProvider.Layers.Aggregate("", (a, b) => a + "\r\n" + c++ + " " + b) +
                         "\r\nPlease choose one by typing the associated number.", ref szUserSelection))
                     return;
@@ -8688,7 +8688,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
                 //now let the user select a layer
                 string szUserSelection = "";
                 if (DialogResult.Cancel ==
-                    InputBox.Show("WMS Server",
+                    InputBox.Show(L10NU.GetString("WMS Server", "WMS Server"),
                         "The following layers were detected:\n " + szLayerSelection +
                         "Please choose one by typing the associated number.", ref szUserSelection))
                     return;
@@ -8774,7 +8774,7 @@ Column 1: Field type (RALLY is the only one at the moment -- may have RALLY_LAND
         private void gDALOpacityToolStripMenuItem_Click(object sender, EventArgs e)
         {
             var ans = GDAL.GDALProvider.Instance.opacity;
-            if (InputBox.Show("Opacity 0.0-1.0", "Enter opacity (0.0-1.0)", ref ans) == DialogResult.OK)
+            if (InputBox.Show(L10NU.GetString("Opacity 0.0-1.0", "Opacity 0.0-1.0"), "Enter opacity (0.0-1.0)", ref ans) == DialogResult.OK)
                 GDAL.GDALProvider.Instance.opacity = double.Parse(InputBox.value);
         }
 

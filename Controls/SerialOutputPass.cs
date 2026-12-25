@@ -48,7 +48,7 @@ namespace MissionPlanner.Controls
                 Load();
             }
             catch (Exception ex) {
-                CustomMessageBox.Show("Failed to load list: " + ex.Message);
+                CustomMessageBox.Show(L10NU.GetString("Failed to load list: ", "Failed to load list: ") + ex.Message);
             }
         }
 
@@ -298,7 +298,7 @@ namespace MissionPlanner.Controls
             }
             catch (Exception ex)
             {
-                CustomMessageBox.Show("Error: " + ex.Message);
+                CustomMessageBox.Show(L10NU.GetString("Error: ", "Error: ") + ex.Message);
             }
 
             UpdateRowStates();

@@ -454,7 +454,7 @@ namespace MissionPlanner
 
             if (polygon.Count == 0)
             {
-                CustomMessageBox.Show("Please define a polygon!");
+                CustomMessageBox.Show(L10NU.GetString("Please define a polygon!"));
                 return 0;
             }
 

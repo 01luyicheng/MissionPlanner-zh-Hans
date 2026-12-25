@@ -74,7 +74,7 @@ namespace MissionPlanner
                 else
                 {
                     if (
-                        CustomMessageBox.Show("No polygon defined. Load a file?", "Load File", MessageBoxButtons.YesNo) ==
+                        CustomMessageBox.Show(MissionPlanner.Utilities.L10NU.GetString("No polygon defined. Load a file?"), "Load File", MessageBoxButtons.YesNo) ==
                         (int)DialogResult.Yes)
                     {
                         gridui.LoadFaceMap();
@@ -82,7 +82,7 @@ namespace MissionPlanner
                     }
                     else
                     {
-                        CustomMessageBox.Show("Please define a polygon.", "Error");
+                        CustomMessageBox.Show(MissionPlanner.Utilities.L10NU.GetString("Please define a polygon."), "Error");
                     }
                 }
             }

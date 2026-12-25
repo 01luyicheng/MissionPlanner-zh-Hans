@@ -88,7 +88,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             _timer.Interval = 100;
             _timer.Start();
 
-            CustomMessageBox.Show("Ensure your props are not on the Plane/Quad", "FailSafe", MessageBoxButtons.OK,
+            CustomMessageBox.Show(L10NU.GetString("Ensure your props are not on the Plane/Quad", "Ensure your props are not on the Plane/Quad"), "FailSafe", MessageBoxButtons.OK,
                 MessageBoxIcon.Exclamation);
         }
 

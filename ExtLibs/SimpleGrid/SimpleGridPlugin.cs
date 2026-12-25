@@ -72,7 +72,7 @@ namespace MissionPlanner.SimpleGrid
             }
             else
             {
-                CustomMessageBox.Show("Please define a polygon.", "Error");
+                CustomMessageBox.Show(MissionPlanner.Utilities.L10NU.GetString("Please define a polygon."), "Error");
             }
         }
 

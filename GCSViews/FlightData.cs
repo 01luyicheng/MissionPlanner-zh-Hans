@@ -3082,7 +3082,7 @@ namespace MissionPlanner.GCSViews
                     marker = new GMapMarkerRect(point);
                     marker.ToolTip = new GMapToolTip(marker);
                     marker.ToolTipMode = MarkerTooltipMode.Always;
-                    marker.ToolTipText = "Dist to Home: " +
+                    marker.ToolTipText = L10NU.GetString("Dist to Home: ", "Dist to Home: ") +
                                          ((gMapControl1.MapProvider.Projection.GetDistance(point,
                                               MainV2.comPort.MAV.cs.HomeLocation.Point()) * 1000) *
                                           CurrentState.multiplierdist).ToString("0");
@@ -3209,7 +3209,7 @@ namespace MissionPlanner.GCSViews
             if (Settings.Instance["herelinkip"] != null)
                 ipaddr = Settings.Instance["herelinkip"].ToString();
 
-            InputBox.Show("herelink ip", "Enter herelink ip address", ref ipaddr);
+            InputBox.Show(L10NU.GetString("herelink ip", "herelink ip"), "Enter herelink ip address", ref ipaddr);
 
             Settings.Instance["herelinkip"] = ipaddr;
 
@@ -4296,7 +4296,7 @@ namespace MissionPlanner.GCSViews
                                 var marker = markerin as GMapMarkerAISBoat;
                                 marker.Position = new PointLatLngAlt(item.lat / 1e7, item.lon / 1e7, 0);
                                 marker.heading = item.heading / 100.0f;
-                                marker.ToolTipText = "MMSI: " + item.MMSI + "\n" +
+                                marker.ToolTipText = L10NU.GetString("MMSI: ", "MMSI: ") + item.MMSI + "\n" +
                                                      "Speed: " + (item.velocity / 100).ToString("0 m/s") + "\n" +
                                                      "TurnRate: " + (item.turn_rate / 100).ToString("0");
                                 marker.ToolTipMode = MarkerTooltipMode.OnMouseOver;
@@ -4359,7 +4359,7 @@ namespace MissionPlanner.GCSViews
                                     if (adsbplane == null || pllau == null)
                                         return;
 
-                                    adsbplane.ToolTipText = "ICAO: " + pllau.Tag + "\n" +
+                                    adsbplane.ToolTipText = L10NU.GetString("ICAO: ", "ICAO: ") + pllau.Tag + "\n" +
                                                             "Callsign: " + pllau.CallSign + "\n" +
                                                             "Squawk: " + pllau.Squawk.ToString("X4") + "\n" +
                                                             "Alt: " + (pllau.Alt * CurrentState.multiplieralt).ToString("0") + " " + CurrentState.AltUnit + "\n" +
@@ -5013,7 +5013,7 @@ namespace MissionPlanner.GCSViews
                 ? Settings.Instance["gstreamer_url"]
                 : @"videotestsrc ! video/x-raw, width=1280, height=720, framerate=30/1 ! videoconvert ! video/x-raw,format=BGRA ! appsink name=outsink";
 
-            if (DialogResult.OK == InputBox.Show("GStreamer url",
+            if (DialogResult.OK == InputBox.Show(L10NU.GetString("GStreamer url", "GStreamer url"),
                 "Enter the source pipeline\nEnsure the final payload is ! videoconvert ! video/x-raw,format=BGRA ! appsink name=outsink",
                 ref url))
             {
@@ -5092,7 +5092,7 @@ namespace MissionPlanner.GCSViews
                 ? Settings.Instance["mjpeg_url"]
                 : @"http://127.0.0.1:56781/map.jpg";
 
-            if (DialogResult.OK == InputBox.Show("Mjpeg url", "Enter the url to the mjpeg source url", ref url))
+            if (DialogResult.OK == InputBox.Show(L10NU.GetString("Mjpeg url", "Mjpeg url"), "Enter the url to the mjpeg source url", ref url))
             {
                 Settings.Instance["mjpeg_url"] = url;
 
@@ -6712,7 +6712,7 @@ namespace MissionPlanner.GCSViews
         private void jumpToTagToolStripMenuItem_Click(object sender, EventArgs e)
         {
             string tag_str = "";
-            if (InputBox.Show("Jump to Tag", "Tag Id:", ref tag_str) != DialogResult.OK)
+            if (InputBox.Show(L10NU.GetString("Jump to Tag", "Jump to Tag"), "Tag Id:", ref tag_str) != DialogResult.OK)
             {
                 return;
             }

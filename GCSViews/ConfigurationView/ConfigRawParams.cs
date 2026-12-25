@@ -1098,7 +1098,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             catch
             {
-                CustomMessageBox.Show("Invalid command");
+                CustomMessageBox.Show(L10NU.GetString("Invalid command"));
                 return;
             }
 

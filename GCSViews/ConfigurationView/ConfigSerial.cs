@@ -54,7 +54,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                     }
                     catch(Exception ex)
                     {
-                        CustomMessageBox.Show("Error reading SerialOptionRules.json file: " + ex.Message);
+                        CustomMessageBox.Show(L10NU.GetString("Error reading SerialOptionRules.json file: ", "Error reading SerialOptionRules.json file: ") + ex.Message);
                     }
                 }
                 var baudOptions = ParameterMetaDataRepository.GetParameterOptionsInt("SERIAL1_BAUD", MainV2.comPort.MAV.cs.firmware.ToString());
@@ -209,7 +209,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 }
                 //Port Name Label
                 Label label = new Label();
-                label.Text = "SERIAL PORT " + i.ToString() + "\n" + uartName;
+                label.Text = L10NU.GetString("SERIAL PORT ", "SERIAL PORT ") + i.ToString() + "\n" + uartName;
                 label.Location = new Point(0, 0);
                 label.Size = new Size(100, 40);
                 label.Anchor = AnchorStyles.None;
@@ -360,7 +360,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             //Add the message to the bottom of the table
             noteLabel = new Label()
             {
-                Text = "Note: Changes to the serial port settings will not take effect until the board is rebooted.",
+                Text = L10NU.GetString("Note: Changes to the serial port settings will not take effect until the board is rebooted.", "Note: Changes to the serial port settings will not take effect until the board is rebooted."),
                 Anchor = AnchorStyles.None,
                 Dock = DockStyle.Fill,
                 AutoSize = true,
@@ -475,7 +475,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
                 bool ans = MainV2.comPort.setParam(MainV2.comPort.sysidcurrent, (byte)MainV2.comPort.compidcurrent, param_name, val);
                 if (!ans)
                 {
-                    CustomMessageBox.Show("Unable to set parameter " + param_name);
+                    CustomMessageBox.Show(L10NU.GetString("Unable to set parameter ", "Unable to set parameter ") + param_name);
                     return false;
                 }
                 else
@@ -485,7 +485,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
             }
             else
             {
-                CustomMessageBox.Show("Parameter " + param_name + " not found");
+                CustomMessageBox.Show(L10NU.GetString("Parameter ", "Parameter ") + param_name + L10NU.GetString(" not found", " not found"));
                 return false;
             }
         }

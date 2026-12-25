@@ -640,7 +640,7 @@ namespace Xamarin
                     marker = new GMapMarkerRect(point);
                     marker.ToolTip = new GMapToolTip(marker);
                     marker.ToolTipMode = MarkerTooltipMode.Always;
-                    marker.ToolTipText = "Dist to Home: " +
+                    marker.ToolTipText = L10NU.GetString("Dist to Home: ", "Dist to Home: ") +
                                          ((gMapControl1.MapProvider.Projection.GetDistance(point,
                                                MainV2.comPort.MAV.cs.HomeLocation.Point()) * 1000) *
                                           CurrentState.multiplierdist).ToString("0");
@@ -1419,7 +1419,7 @@ namespace Xamarin
                 ? Settings.Instance["mjpeg_url"]
                 : @"http://127.0.0.1:56781/map.jpg";
 
-            if ((url = await InputBox.Show("Mjpeg url", "Enter the url to the mjpeg source url")) != null)
+            if ((url = await InputBox.Show(L10NU.GetString("Mjpeg url", "Mjpeg url"), "Enter the url to the mjpeg source url")) != null)
             {
                 Settings.Instance["mjpeg_url"] = url;
 

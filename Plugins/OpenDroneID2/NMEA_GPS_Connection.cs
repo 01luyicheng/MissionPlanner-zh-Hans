@@ -188,7 +188,7 @@ namespace MissionPlanner
             }
             else
             {
-                LBL_gpsStatus.Text = "Connecting to " + CMB_serialport.Text;
+                LBL_gpsStatus.Text = L10NU.GetString("Connecting to ", "Connecting to ") + CMB_serialport.Text;
                 try
                 {
                     switch (CMB_serialport.Text)
@@ -315,7 +315,7 @@ namespace MissionPlanner
 
                             if (items[6] == "0")
                             {
-                                LBL_gpsStatus.Text = "Connected, No Fix";
+                                LBL_gpsStatus.Text = L10NU.GetString("Connected, No Fix", "Connected, No Fix");
                                 continue;
                             }
 

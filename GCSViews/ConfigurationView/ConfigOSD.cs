@@ -238,7 +238,7 @@ namespace MissionPlanner.GCSViews.ConfigurationView
 
         private void DiscardChanges()
         {
-            if ((int)DialogResult.OK == CustomMessageBox.Show("Are you sure?", MessageBoxButtons: MessageBoxButtons.OKCancel))
+            if ((int)DialogResult.OK == CustomMessageBox.Show(L10NU.GetString("Are you sure?"), MessageBoxButtons: MessageBoxButtons.OKCancel))
             {
                 foreach (var p in osdSettings)
                     p.DiscardChange();
