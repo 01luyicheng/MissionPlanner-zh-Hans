@@ -117,5 +117,317 @@
   "ctx": ".Text",
   "s": "NoColor",
   "preexisting": true
+ },
+ {
+  "file": "Controls/DroneCANFileUI.cs",
+  "line": 70,
+  "ctx": ".Text",
+  "s": "Ready"
+ },
+ {
+  "file": "Controls/DroneCANInspector.cs",
+  "line": 257,
+  "ctx": ".Text",
+  "s": "Subscribe"
+ },
+ {
+  "file": "Controls/DroneCANInspector.cs",
+  "line": 356,
+  "ctx": "InputBox",
+  "s": "Points"
+ },
+ {
+  "file": "Controls/MavFTPUI.cs",
+  "line": 117,
+  "ctx": ".Text",
+  "s": "Ready"
+ },
+ {
+  "file": "Controls/OSDVideo.cs",
+  "line": 778,
+  "ctx": "MessageBox",
+  "s": "Problem with capture device, grabbing frame took longer than 5 sec"
+ },
+ {
+  "file": "Controls/OpenGLtest2.cs",
+  "line": 1087,
+  "ctx": ".Text",
+  "s": "Fog"
+ },
+ {
+  "file": "Controls/RelayOptions.cs",
+  "line": 132,
+  "ctx": "InputBox",
+  "s": "Description"
+ },
+ {
+  "file": "Controls/SerialOutputPass.cs",
+  "line": 136,
+  "ctx": "MessageBox",
+  "s": "Error Connecting\\nif using com0com please rename the ports to COM??"
+ },
+ {
+  "file": "Controls/SerialOutputPass.cs",
+  "line": 78,
+  "ctx": "InputBox",
+  "s": "Port"
+ },
+ {
+  "file": "Controls/fftui.cs",
+  "line": 86,
+  "ctx": ".Text",
+  "s": "Amplitude"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigCompassMot.cs",
+  "line": 130,
+  "ctx": ".Text",
+  "s": "Amps"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigDroneCAN.cs",
+  "line": 214,
+  "ctx": "MessageBox",
+  "s": "You are not currently connected via mavlink. Please make sure the device is already in slcan mode or this is the slcan serialport."
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigDroneCAN.cs",
+  "line": 748,
+  "ctx": "MessageBox",
+  "s": "Stop"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigDroneCAN.cs",
+  "line": 706,
+  "ctx": ".Text",
+  "s": "Connect"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigDroneCAN.cs",
+  "line": 1457,
+  "ctx": ".Text",
+  "s": "Stats"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigDroneCAN.cs",
+  "line": 1660,
+  "ctx": ".Text",
+  "s": "Disconnect"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigFFT.cs",
+  "line": 114,
+  "ctx": ".Text",
+  "s": "FFT"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigFirmware.cs",
+  "line": 46,
+  "ctx": "MessageBox",
+  "s": "Not Available"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigFirmware.cs",
+  "line": 544,
+  "ctx": "MessageBox",
+  "s": "Solo"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigFirmware.cs",
+  "line": 650,
+  "ctx": "MessageBox",
+  "s": "http://copter.ardupilot.com/wiki/connect-escs-and-motors/#motor_order_diagrams"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigFirmware.cs",
+  "line": 662,
+  "ctx": "MessageBox",
+  "s": "http://www.proficnc.com/?utm_source=missionplanner&utm_medium=click&utm_campaign=mission"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigFirmwareDisabled.cs",
+  "line": 27,
+  "ctx": "MessageBox",
+  "s": "Are you sure you want to upgrade the bootloader? This can brick your board, Please allow 5 mins for this process"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigFirmwareManifest.cs",
+  "line": 460,
+  "ctx": "MessageBox",
+  "s": "Solo"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigHWCompass.cs",
+  "line": 272,
+  "ctx": "MessageBox",
+  "s": "Webpage open failed... do you have a virus?\\nhttp://www.magnetic-declination.com/"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigPlanner.cs",
+  "line": 455,
+  "ctx": "InputBox",
+  "s": "Notification"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigPlanner.cs",
+  "line": 823,
+  "ctx": "InputBox",
+  "s": "Arm"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigPlanner.cs",
+  "line": 830,
+  "ctx": "InputBox",
+  "s": "Disarmed"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigPlanner.cs",
+  "line": 1122,
+  "ctx": "InputBox",
+  "s": "Description"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigRadioInput.cs",
+  "line": 206,
+  "ctx": "MessageBox",
+  "s": "Ensure your transmitter is on and receiver is powered and connected\\nEnsure your motor does not have power/no props!!!"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigRadioInput.cs",
+  "line": 229,
+  "ctx": "MessageBox",
+  "s": "Click OK and move all RC sticks and switches to their\\nextreme positions so the red bars hit the limits."
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigRadioInput.cs",
+  "line": 401,
+  "ctx": "MessageBox",
+  "s": "Here are the detected radio options\\nNOTE Channels not connected are displayed as 1500 +-2\\nNormal values are around 1100 | 1900\\nChannel:Min | Max \\n"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigSerialInjectGPS.cs",
+  "line": 278,
+  "ctx": "MessageBox",
+  "s": "Failed to load Base Position List\\n"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigSerialInjectGPS.cs",
+  "line": 482,
+  "ctx": "MessageBox",
+  "s": "Error Connecting\\nif using com0com please rename the ports to COM??\\n"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigSerialInjectGPS.cs",
+  "line": 499,
+  "ctx": "MessageBox",
+  "s": "Error configuring\\n"
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigSerialInjectGPS.cs",
+  "line": 1471,
+  "ctx": "MessageBox",
+  "s": "Please Disconnect and Reconnect to apply this change."
+ },
+ {
+  "file": "GCSViews/ConfigurationView/ConfigTerminal.cs",
+  "line": 363,
+  "ctx": "MessageBox",
+  "s": "The port is open\\n Continue?"
+ },
+ {
+  "file": "GCSViews/FlightData.cs",
+  "line": 1283,
+  "ctx": "InputBox",
+  "s": "Enter Message"
+ },
+ {
+  "file": "GCSViews/FlightData.cs",
+  "line": 2497,
+  "ctx": "InputBox",
+  "s": "Hud Header"
+ },
+ {
+  "file": "GCSViews/FlightData.cs",
+  "line": 5285,
+  "ctx": "InputBox",
+  "s": "Columns"
+ },
+ {
+  "file": "GCSViews/FlightData.cs",
+  "line": 5287,
+  "ctx": "InputBox",
+  "s": "Rows"
+ },
+ {
+  "file": "GCSViews/FlightPlanner.cs",
+  "line": 2540,
+  "ctx": "InputBox",
+  "s": "Enter MapBox Share URL"
+ },
+ {
+  "file": "GCSViews/FlightPlanner.cs",
+  "line": 2868,
+  "ctx": "InputBox",
+  "s": "Mavlink ID"
+ },
+ {
+  "file": "GCSViews/FlightPlanner.cs",
+  "line": 3617,
+  "ctx": "InputBox",
+  "s": "Zone"
+ },
+ {
+  "file": "GCSViews/FlightPlanner.cs",
+  "line": 3619,
+  "ctx": "InputBox",
+  "s": "Easting"
+ },
+ {
+  "file": "GCSViews/FlightPlanner.cs",
+  "line": 3621,
+  "ctx": "InputBox",
+  "s": "Northing"
+ },
+ {
+  "file": "GCSViews/FlightPlanner.cs",
+  "line": 7196,
+  "ctx": "InputBox",
+  "s": "Enter String"
+ },
+ {
+  "file": "GCSViews/FlightPlanner.cs",
+  "line": 7333,
+  "ctx": "InputBox",
+  "s": "Tracker Alt"
+ },
+ {
+  "file": "GCSViews/FlightPlanner.cs",
+  "line": 8714,
+  "ctx": "InputBox",
+  "s": "Location"
+ },
+ {
+  "file": "Plugins/OpenDroneID2/NMEA_GPS_Connection.cs",
+  "line": 186,
+  "ctx": ".Text",
+  "s": "Disconnected"
+ },
+ {
+  "file": "plugins/FaceMap/FaceMapPlugin.cs",
+  "line": 68,
+  "ctx": "MessageBox",
+  "s": "Terrain following altitude mode cannot be used with the face mapping tool."
+ },
+ {
+  "file": "plugins/FaceMap/FaceMapUI.cs",
+  "line": 1658,
+  "ctx": "MessageBox",
+  "s": "Bad Grid"
+ },
+ {
+  "file": "plugins/FaceMap/FaceMapUI.cs",
+  "line": 1231,
+  "ctx": "InputBox",
+  "s": "Camera Name"
  }
 ]

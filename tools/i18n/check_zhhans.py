@@ -35,10 +35,19 @@ VISIBLE_UV = (".Text", ".Items", ".Label", ".Title", ".Category", ".Description"
 TXT_PATH = os.path.join(REPO, "ExtLibs", "Utilities", "Resources", "strings_zhHans.txt")
 STATUS_JSON = os.path.join(REPO, "ExtLibs", "Utilities", "Resources", "statustext_zhHans.json")
 
+# Each tuple is (ctx_label, regex). The ctx_label is what gets recorded in
+# mp_hardcoded_remaining.json; (file, ctx, string) is the regression key.
+# Interpolated $"..." literals are included so their static text is guarded
+# too (a purely dynamic $"..." has no literal group and is naturally skipped).
 CTX_PATTERNS = [
     ("MessageBox", re.compile(r'MessageBox\.Show\(\s*"((?:[^"\\]|\\.)+)"')),
     ("CustomMessageBox", re.compile(r'CustomMessageBox\(\s*"((?:[^"\\]|\\.)+)"')),
     (".Text", re.compile(r'\.Text\s*=\s*"((?:[^"\\]|\\.)+)"\s*;')),
+    ("InputBox", re.compile(r'InputBox\.Show\(\s*"((?:[^"\\]|\\.)+)"')),
+    (".Title", re.compile(r'\.Title\s*=\s*"((?:[^"\\]|\\.)+)"\s*;')),
+    (".Title", re.compile(r'\.Title\s*=\s*\$"((?:[^"\\]|\\.)+)"\s*;')),
+    (".Text", re.compile(r'\.Text\s*=\s*\$"((?:[^"\\]|\\.)+)"\s*;')),
+    (".ToolTipText", re.compile(r'\.ToolTipText\s*=\s*"((?:[^"\\]|\\.)+)"\s*;')),
 ]
 fails = []
 warns = []
