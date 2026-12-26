@@ -1,4 +1,112 @@
-# MissionPlanner
+# MissionPlanner 简体中文版（zh-Hans）
+
+> **声明**：本仓库是非官方的社区简体中文发行版，由社区维护，与 ArduPilot、MissionPlanner、MAVLink 官方均无隶属关系。MissionPlanner 的版权归上游作者与贡献者所有；使用问题请反馈到本仓库，而不是上游。
+
+## 这是什么
+
+本仓库是 [ArduPilot/MissionPlanner](https://github.com/ArduPilot/MissionPlanner) 的简体中文发行版：在上游 master 之上补齐简体中文界面，把写死在代码里的英文提示接入翻译，让飞控告警显示成中文，并把默认地图换成中国大陆能直接打开的图源。功能与 MAVLink 协议同上游一致，面向使用 **ArduPilot** 开源飞控的中国大陆用户：高校教学与科研、行业集成、飞手外场作业。
+
+> 需要中文界面和国内可用地图时选本发行版；其他情况建议直接使用上游官方版本。
+
+## 与上游原版的差异
+
+以下各条都可以在本仓库代码中核对。
+
+- **界面全中文**：补齐并校订各窗体的 zh-Hans 资源（`*.zh-Hans.resx`，现有 112 个），并把原先写死在代码里的英文提示接入 `L10NU` 翻译表（101 个源文件、735 处调用），覆盖连接、固件、校准、飞行、规划、摇杆、数传电台、日志等主流程。
+- **飞控告警中文显示（STATUSTEXT）**：飞控发来的运行消息（如 `PreArm: Barometer not healthy`）在消息列表、飞行页的告警提示条和语音播报中显示中文。内置 ArduPilot 语料 203 条（136 条精确匹配 + 67 条正则模板）。仅在界面语言为中文时启用，语料未覆盖的消息原样显示；日志里保留英文原文。
+- **修复上游的编码问题**：上游把中文翻译表 `strings_zhHans.txt` 的编码声明写成 `gb2312`，而文件实际是 UTF-8，运行时会读出乱码；本仓库改为 `utf-8`。
+- **默认换成高德地图**：界面语言为简体中文且从未保存过地图设置时，默认使用**高德卫星地图**并弹窗说明——免 key、中国大陆可直连。上游原先的默认图源「谷歌中国卫星地图」已不再提供瓦片，首次启动只会看到空白地图。需要街道图时，在规划页右上角的地图类型里切换为「高德地图」。
+- **高德瓦片改走 HTTPS**：上游的高德图源地址是 HTTP，本仓库全部改为 HTTPS。
+- **首屏定位到中国**：界面语言为简体中文且没有保存过地图位置时，地图直接显示中国全图，而不是停在大西洋 (0, 0)。
+
+## 下载
+
+到 [Releases 页](https://github.com/01luyicheng/MissionPlanner-zh-Hans/releases/latest) 下载最新版。本发行版是一个 zip 压缩包，解压即用，不需要安装。
+
+| 文件 | 用途 |
+| --- | --- |
+| `MissionPlanner-zhCN-<版本号>.zip` | 主程序，解压后运行 `MissionPlanner.exe` |
+| `checksums.txt` | 包内每个文件的 MD5，用于校验 |
+| `version.txt` | 版本号 |
+| `ChangeLog.txt` | 上游更新日志（英文） |
+
+运行环境是 Windows，需要 .NET Framework 4.7.2 或更高版本。本发行版目前只有 Windows 包。
+
+## 校验下载文件
+
+把 zip 和 `checksums.txt` 都下载下来，解压 zip 后把 `checksums.txt` 放进解压目录，再按系统执行。
+
+Windows（PowerShell），以主程序为例：
+
+```powershell
+Get-FileHash .\MissionPlanner.exe -Algorithm MD5
+Select-String -Path .\checksums.txt -Pattern "net461/MissionPlanner\.exe$"
+```
+
+第一条命令输出的哈希值，应与第二条命令输出行开头的那一串一致（不区分大小写）。
+
+Linux，在解压目录里校验全部文件（`checksums.txt` 里的路径带有 `net461/` 前缀，先去掉）：
+
+```bash
+sed 's# net461/#  #' checksums.txt | md5sum -c --quiet
+```
+
+没有任何输出就表示全部通过。macOS 自带的是 `md5` 而不是 `md5sum`，只核对主程序即可：
+
+```bash
+md5 MissionPlanner.exe
+grep "net461/MissionPlanner.exe" checksums.txt
+```
+
+## 安装须知
+
+**主程序没有代码签名**：发布流程里没有签名步骤，`MissionPlanner.exe` 未做 Authenticode 签名，所以首次运行会出现安全提示。请先按上一节核对 MD5，再继续。
+
+- **Windows SmartScreen**：可能提示「未知发布者」或「Windows 已保护你的电脑」。核对 MD5 后点击「更多信息 → 仍要运行」。
+- **先解压再运行**：不要在压缩包里直接双击。请把 zip 完整解压到任意目录，再运行其中的 `MissionPlanner.exe`，否则会因缺少 DLL 报错。
+- **不会安装驱动**：上游 README 说明，用于给 Windows 串口驱动签名的 CA 证书是随 MSI 安装程序安装的。本发行版是 zip 包，不走 MSI 安装流程，因此不会安装这些组件；若飞控无法识别串口，请另行安装对应驱动。
+- **界面语言**：默认跟随系统，中文 Windows 下直接显示简体中文。需要手动切换时，在「配置 → Planner → Language」里选择简体中文，然后重启软件。
+- **默认地图的弹窗**：首次启动会弹出「已默认使用高德地图」的说明，点确定即可。
+
+## 已知限制
+
+- **汉化尚未 100% 覆盖**：连接、固件、校准、飞行、规划、常规配置等主流程已是中文；深度调参、调试工具和部分第三方插件页面仍可能显示英文，属于正常回退。
+- **参数名和参数描述仍是英文**：它们来自 ArduPilot 固件的参数定义，不属于地面站界面文本。
+- **术语按惯例保留英文**：GNSS、RTK、MAVLink、RTL 等缩写不做翻译。
+- **飞控告警只覆盖常见条目**：语料只有 ArduPilot 一套，未覆盖的消息原样显示英文。
+- **国内免 key 图源只有高德**：高德底图使用 GCJ-02 坐标；本发行版的地图控件对高德图源启用 GCJ-02 投影换算，载具位置、航点等叠加物与底图对齐。换用其他国内图源前，请先确认叠加物是否对齐。
+- **只有 Windows 包**：Releases 页上的 `Linux Development Build` 是 2026 年 11 月的早期预发布构建，早于本发行版的大部分汉化改动。
+
+## 如何反馈问题
+
+请到本仓库的 [Issues](https://github.com/01luyicheng/MissionPlanner-zh-Hans/issues) 提交，并附上：
+
+- 使用的版本号（例如 `v1.0.4-zhCN`）；
+- Windows 版本；
+- 飞控硬件与 ArduPilot 固件版本（机型与版本号，例如 Copter 4.5.x）；
+- 复现步骤与截图；
+- 日志文件（默认在 `文档\Mission Planner\logs` 目录下）。
+
+## 向上游贡献
+
+通用性的修复会尽量回馈上游。目前已向 [ArduPilot/MissionPlanner](https://github.com/ArduPilot/MissionPlanner) 提交 4 个 PR，截至 2026-12-26 都还在评审中，尚未合并：
+
+- [#3881](https://github.com/ArduPilot/MissionPlanner/pull/3881)：修正 `strings_zhHans.txt` 的编码声明（gb2312 → utf-8）
+- [#3882](https://github.com/ArduPilot/MissionPlanner/pull/3882)：把剩余的硬编码界面字符串接入 Strings / L10NU
+- [#3883](https://github.com/ArduPilot/MissionPlanner/pull/3883)：修正、补全并新增简体中文（zh-Hans）资源
+- [#3884](https://github.com/ArduPilot/MissionPlanner/pull/3884)：飞控 STATUSTEXT 消息的中文显示层翻译
+
+## 许可证
+
+MissionPlanner 以 **GPL-3.0** 许可发布，全文见 [COPYING.txt](COPYING.txt)。版权归 MissionPlanner 的原作者与贡献者所有；本仓库新增的翻译与改动以相同许可发布。上游 README 中的各项声明原样保留在下方。
+
+---
+
+## 上游 README（英文原文）
+
+以下为上游 [ArduPilot/MissionPlanner](https://github.com/ArduPilot/MissionPlanner) README 的英文原文，为保留出处与各项声明而转载（只调整了标题层级）。其中的徽章、下载链接和网址均指向上游官方版本，不是本发行版。
+
+## MissionPlanner
 
 ![Dot Net](https://github.com/ardupilot/missionplanner/actions/workflows/main.yml/badge.svg) ![Android](https://github.com/ardupilot/missionplanner/actions/workflows/android.yml/badge.svg) ![OSX/IOS](https://github.com/ardupilot/missionplanner/actions/workflows/mac.yml/badge.svg)
 
@@ -13,21 +121,21 @@ Changelog : https://github.com/ArduPilot/MissionPlanner/blob/master/ChangeLog.tx
 License : https://github.com/ArduPilot/MissionPlanner/blob/master/COPYING.txt
 
 
-## How to compile
+### How to compile
 
-### On Windows (Recommended)
+#### On Windows (Recommended)
 
-#### 1. Install software
+##### 1. Install software
 
-##### Main requirements
+###### Main requirements
 
 Currently, Mission Planner needs:
 
 Visual Studio 2022
 
-##### IDE
+###### IDE
 
-### Visual Studio Community
+#### Visual Studio Community
 To compile Mission Planner, we recommend using Visual Studio. You can download Visual Studio Community from the [Visual Studio Download page](https://visualstudio.microsoft.com/downloads/ "Visual Studio Download page").
 
 Visual Studio is a comprehensive suite with built-in Git support, but it can be overwhelming due to its complexity. To streamline the installation process, you can customize your installation by selecting the relevant "Workloads" and "Individual components" based on your software development needs.
@@ -43,7 +151,7 @@ By following these steps, you'll have the necessary components installed and rea
 ###### VSCode
 Currently VSCode with C# plugin is able to parse the code but cannot build.
 
-#### 2. Get the code
+##### 2. Get the code
 
 If you get Visual Studio Community, you should be able to use Git from the IDE. 
 Clone `https://github.com/ArduPilot/MissionPlanner.git` to get the full code.
@@ -52,25 +160,25 @@ In case you didn't install an IDE, you will need to manually install Git. Please
 
 Open a git bash terminal in the MissionPlanner directory and type, "git submodule update --init" to download all submodules
 
-#### 3. Build
+##### 3. Build
 
 To build the code:
 - Open MissionPlanner.sln with Visual Studio
 - From the Build menu, select "Build MissionPlanner"
 
-### On Linux
+#### On Linux
 
 See [Linux build and download instructions](Linux/README.md). Build with
 `./Linux/build.sh` and launch with `./Linux/run.sh`.
 
-## Launching Mission Planner on other system
+### Launching Mission Planner on other system
 
 Mission Planner is available for Android via the Play Store. https://play.google.com/store/apps/details?id=com.michaeloborne.MissionPlanner
 Mission Planner can be used with Mono on Linux systems. Be aware that not all functions are available on Linux.
 Native MacOS and iOS support is experimental and not recommended for inexperienced users. https://github.com/ArduPilot/MissionPlanner/releases/tag/osxlatest 
 For MacOS users it is recommended to use Mission Planner for Windows via Boot Camp or Parallels (or equivalent).
 
-### On Linux
+#### On Linux
 
 Download the precompiled Linux archive and install the runtime packages listed in
 [Linux/README.md](Linux/README.md), then extract it and run `./run.sh`.
@@ -78,7 +186,7 @@ No SDK or compiler is needed for the download.
 
 You can debug startup with `MONO_LOG_LEVEL=debug ./run.sh`.
 
-### External Services Used
+#### External Services Used
 
 | Source | Use | How to disable | Custodian |
 |---|---|---|---|
@@ -102,7 +210,7 @@ You can debug startup with `MONO_LOG_LEVEL=debug ./run.sh`.
 | https://files.rfdesign.com.au | RFD firmwares | User Initiated | RFDesign |
 | https://teck.airmarket.io | airmarket - disabled | N/A | N/A |
 
-### Offline Use - No Internet
+#### Offline Use - No Internet
 
 | Location | Use | Transferable between pcs |
 |---|---|---|
@@ -113,19 +221,19 @@ You can debug startup with `MONO_LOG_LEVEL=debug ./run.sh`.
 
 on linux this is in /home/<user>/.local/share/Mission Planner/
 
-### Offline Data Supported
-#### Elevation
+#### Offline Data Supported
+##### Elevation
 * SRTM Cache
 * GeoTiff's in WGS84/EGM96
 * DTED
 
-#### Images
+##### Images
 * Map Cache
 * WMS
 * WMTS
 * GDAL
 
-### Paths used - Default
+#### Paths used - Default
 
 | Location | Use |
 |---|---|
@@ -134,7 +242,7 @@ on linux this is in /home/<user>/.local/share/Mission Planner/
 
 on linux this is in /home/<user>/.local/share/Mission Planner/
 
-### CA Cert
+#### CA Cert
 A CA cert is installed to the root store and used to sign the windows serial port drivers, and is installed as part of the MSI install.
 
 [![FlagCounter](https://s01.flagcounter.com/count2/A4bA/bg_FFFFFF/txt_000000/border_CCCCCC/columns_8/maxflags_40/viewers_0/labels_1/pageviews_0/flags_0/percent_0/)](https://info.flagcounter.com/A4bA)
