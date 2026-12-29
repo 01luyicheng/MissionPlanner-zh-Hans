@@ -2,6 +2,8 @@
 
 本仓库是 [ArduPilot MissionPlanner](https://github.com/ArduPilot/MissionPlanner) 的简体中文汉化版,**非官方**构建。在上游 master 基础上完成了一次系统性翻译审核与修复,不改动任何业务逻辑。
 
+> 本文是落地页 [README.md](README.md) 的详细说明,只保留实现细节和注意事项;下载、校验、安装须知、已知限制与反馈方式的摘要都在 README.md,这里不再重复。
+
 ## 相比上游的改动
 
 ### 1. 翻译修正(准确性)
@@ -26,7 +28,7 @@
 
 ### 4. 飞控消息友好翻译(STATUSTEXT)
 
-- 飞控下发的英文运行消息(如 `PreArm: Barometer not healthy`)在消息列表与语音播报中显示中文译文;语料 194 条覆盖 ArduPilot 常见告警,仅当界面语言为中文时启用,未命中的消息原样透传,任何异常自动降级——消息永不丢失。
+- 飞控下发的英文运行消息(如 `PreArm: Baro: not healthy`)在消息列表与语音播报中显示中文译文;语料 203 条覆盖 ArduPilot 常见告警,仅当界面语言为中文时启用,未命中的消息原样透传,任何异常自动降级——消息永不丢失。
 - 仅翻译显示副本:日志、语音压制、解锁前检查匹配仍用英文原文,不影响任何功能逻辑。
 
 ### 5. 主流程界面全量汉化(2026-11-22)
@@ -44,7 +46,8 @@
 ## 使用方法
 
 1. 下载 [Releases](../../releases) 中的 `MissionPlanner-zhCN-*.zip` 并解压,运行 `MissionPlanner.exe`(需 .NET Framework 4.7.2,Windows)。
-2. 菜单 `配置(Configuration) → Planner`,将 Language 设为 **简体中文(zh-Hans)**,重启后生效。
+2. 界面语言**默认跟随系统**:从未设置过语言时使用系统界面语言(`L10N.cs` 的 `GetConfigLang()` 返回 `CultureInfo.CurrentUICulture`),中文 Windows 下启动即简体中文。
+3. 其他语言的系统要手动切换:菜单 `配置(Configuration) → Planner → 界面语言(UI Language)`,选择 **简体中文(zh-Hans)**,重启后生效。
 
 ## 与上游同步
 
@@ -58,9 +61,11 @@
 
 汉化尚未 100% 覆盖,以下范围内遇到英文界面属于正常回退:
 
-- 约 101 个冷门窗体(深度调参/调试工具/插件页,如 ADSB、DroneCAN、OSD、Swarm、SITL 工具、第三方插件)仍无 zh-Hans 资源——正常使用的主流程(连接、固件、校准、飞行、规划、常规配置)已全部中文。
+- zh-Hans 资源共 112 个 `*.zh-Hans.resx`;主流程(连接、固件、校准、飞行、规划、常规配置)已全部中文。2026-12-22 缺口审计列出的 29 个含可翻条目的文件中,16 个共 325 条可翻字符串已有 zh-Hans 译文;其余 191 条分布在 13 个仍未建 zh-Hans 资源的文件里,主要是第三方插件(`plugins/FaceMap`,93 条)、程序集/图表库资源(GeoUtility 48 条、HUDT 22 条、ZedGraph 14 条等)、开发者工具(resedit)、个别设置页(ConfigHWPX4Flow 2 条、MavCommandSelection 1 条)与 wasm HUD。
+- 写死在代码里的硬编码提示已接入 `L10NU`:101 个源文件、735 行调用点(`L10NU.GetString(` 共 868 处)。
+- 回归门禁 `tools/i18n/check_zhhans.py` 守着:110 个已翻译窗体(基线 96)、21 个 `Designer.cs` 的 113 处迁移、`strings_zhHans.txt`(744 个 key)的全部调用点、203 条 STATUSTEXT 语料,以及 28 个审计文件的硬编码回归(基线 65 条)。
 - 参数编辑器中每个参数的英文元数据描述来自上游参数定义,属于专业知识文本,未翻译;参数名本身也保持原文。
-- SikRadio 独立小工具(SiK 数传终端)的少量弹窗仍为英文。
+- 开发者调试类消息、第三方插件/示例页面、SiK 电台独立程序的部分弹窗仍为英文。
 - 欢迎按需补充:复制同名 `.resx` 中对应的 `<data>` 条目到 `.zh-Hans.resx` 即可开始。
 
 ## 构建

@@ -80,11 +80,12 @@ jobs:
         run: |
           $tag = if ($env:TAG_INPUT -and $env:TAG_INPUT -ne "") { $env:TAG_INPUT } else { $env:GITHUB_REF_NAME }
           $notes = @"
-          MissionPlanner 简体中文汉化版(非官方构建)
+          MissionPlanner 简体中文版(非官方构建)
 
           - 上游:https://github.com/ArduPilot/MissionPlanner
-          - 本仓库在上游基础上完善 zh-Hans 翻译资源,并对硬编码 UI 字符串做了 i18n 改造(L10NU);详见 README.zh-CN.md
-          - 下载 MissionPlanner-zhCN-$tag.zip 解压后运行 MissionPlanner.exe,在配置中把语言设为简体中文即可
+          - 本仓库在上游基础上完善 zh-Hans 翻译资源,并对硬编码 UI 字符串做了 i18n 改造(L10NU);详见 README.md
+          - 程序没有数字签名,首次运行会出现安全提示,请先核对 checksums.txt 里的 MD5
+          - 下载 MissionPlanner-zhCN-$tag.zip 解压后运行 MissionPlanner.exe;中文 Windows 下默认简体中文,其他语言系统在 配置 → Planner → 界面语言(UI Language) 里切换
           - 如需自行构建:`git submodule update --init` 后用 Visual Studio 2022 / MSBuild 构建 MissionPlanner.sln
           "@
           $notesPath = Join-Path $env:RUNNER_TEMP "release-notes.md"
