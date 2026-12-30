@@ -26,7 +26,7 @@
 | 文件 | 用途 |
 | --- | --- |
 | `MissionPlanner-zhCN-<版本号>.zip` | 主程序，解压后运行 `MissionPlanner.exe` |
-| `checksums.txt` | 包内每个文件的 MD5，用于校验 |
+| `checksums.txt` | 包内每个文件的 SHA-256 校验值 |
 | `version.txt` | 版本号 |
 | `ChangeLog.txt` | 上游更新日志（英文） |
 
@@ -34,13 +34,13 @@
 
 ## 校验下载文件
 
-把 zip 和 `checksums.txt` 都下载下来，解压 zip 后把 `checksums.txt` 放进解压目录，再按系统执行。
+把 zip 和 `checksums.txt` 都下载下来，解压 zip 后把 `checksums.txt` 放进解压目录，再按系统执行。清单中的每一行对应解压目录下的一个文件。
 
 Windows（PowerShell），以主程序为例：
 
 ```powershell
-Get-FileHash .\MissionPlanner.exe -Algorithm MD5
-Select-String -Path .\checksums.txt -Pattern "net461/MissionPlanner\.exe$"
+Get-FileHash .\MissionPlanner.exe -Algorithm SHA256
+Select-String -Path .\checksums.txt -Pattern "\*net461/MissionPlanner\.exe$"
 ```
 
 第一条命令输出的哈希值，应与第二条命令输出行开头的那一串一致（不区分大小写）。
@@ -48,21 +48,23 @@ Select-String -Path .\checksums.txt -Pattern "net461/MissionPlanner\.exe$"
 Linux，在解压目录里校验全部文件（`checksums.txt` 里的路径带有 `net461/` 前缀，先去掉）：
 
 ```bash
-sed 's# net461/#  #' checksums.txt | md5sum -c --quiet
+sed 's#\*net461/#*#' checksums.txt | sha256sum -c --quiet
 ```
 
-没有任何输出就表示全部通过。macOS 自带的是 `md5` 而不是 `md5sum`，只核对主程序即可：
+没有任何输出就表示全部通过。macOS 可用 `shasum` 核对主程序：
 
 ```bash
-md5 MissionPlanner.exe
-grep "net461/MissionPlanner.exe" checksums.txt
+shasum -a 256 MissionPlanner.exe
+grep "\*net461/MissionPlanner.exe" checksums.txt
 ```
+
+SHA-256 比 MD5 抗碰撞能力更强，是本发行版推荐使用的算法；MD5 虽然计算较快，但已有已知碰撞弱点，不适合用来建立可信校验。本校验清单与程序通过同一个未签名的 GitHub Release 渠道分发，只能帮助发现下载或存储中的意外损坏，**不能认证发布者身份，也不是数字签名**；若发布渠道本身被篡改，校验和也可能一并被替换。
 
 ## 安装须知
 
-**主程序没有代码签名**：发布流程里没有签名步骤，`MissionPlanner.exe` 未做 Authenticode 签名，所以首次运行会出现安全提示。请先按上一节核对 MD5，再继续。
+**主程序没有代码签名**：发布流程里没有签名步骤，`MissionPlanner.exe` 未做 Authenticode 签名，所以首次运行会出现安全提示。可先按上一节核对 SHA-256，了解此校验的信任边界后再继续。
 
-- **Windows SmartScreen**：可能提示「未知发布者」或「Windows 已保护你的电脑」。核对 MD5 后点击「更多信息 → 仍要运行」。
+- **Windows SmartScreen**：可能提示「未知发布者」或「Windows 已保护你的电脑」。核对 SHA-256 后点击「更多信息 → 仍要运行」。
 - **先解压再运行**：不要在压缩包里直接双击。请把 zip 完整解压到任意目录，再运行其中的 `MissionPlanner.exe`，否则会因缺少 DLL 报错。
 - **不会安装驱动**：上游 README 说明，用于给 Windows 串口驱动签名的 CA 证书是随 MSI 安装程序安装的。本发行版是 zip 包，不走 MSI 安装流程，因此不会安装这些组件；若飞控无法识别串口，请另行安装对应驱动。
 - **界面语言**：默认跟随系统，中文 Windows 下直接显示简体中文。需要手动切换时，在「配置 → Planner → 界面语言（英文界面为 UI Language）」里选择简体中文，然后重启软件。

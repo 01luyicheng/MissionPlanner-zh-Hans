@@ -49,6 +49,8 @@
 2. 界面语言**默认跟随系统**:从未设置过语言时使用系统界面语言(`L10N.cs` 的 `GetConfigLang()` 返回 `CultureInfo.CurrentUICulture`),中文 Windows 下启动即简体中文。
 3. 其他语言的系统要手动切换:菜单 `配置(Configuration) → Planner → 界面语言(UI Language)`,选择 **简体中文(zh-Hans)**,重启后生效。
 
+Releases 同时提供 `checksums.txt`,其中是压缩包内文件的 SHA-256 校验值。SHA-256 比 MD5 抗碰撞能力更强,本发行版以它作为推荐算法;MD5 虽计算较快,但不适合用来建立可信校验。校验清单和程序通过同一个未签名的 Release 渠道分发,只能发现意外损坏,**不能认证发布者身份,也不是数字签名**;详见落地页 [README.md](README.md) 的校验说明。
+
 ## 与上游同步
 
 本 fork 基于上游 master 的某个快照,并直接修改了上游文件,合并上游时会有预期内的冲突:
@@ -76,7 +78,7 @@ nuget restore MissionPlanner.sln
 msbuild -v:m -restore -t:Build -p:Configuration=Release MissionPlanner.sln
 ```
 
-需要 Windows + Visual Studio 2022。推 `v*-zh*` 格式的 tag 会触发 `release-zh.yml` 自动构建并发布 Release。
+需要 Windows + Visual Studio 2022。推 `v*-zh*` 格式的 tag 会触发 `release-zh.yml` 自动构建并发布 Release;也可手动运行该 workflow,但必须输入一个已存在且符合 `v*-zh*` 格式的 tag,工作流会检出该 tag 对应的提交。
 
 ## 许可
 

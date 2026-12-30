@@ -8,8 +8,8 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Existing tag to build and release (optional on push)'
-        required: false
+        description: 'Existing zh-Hans release tag to build and release'
+        required: true
         type: string
 
 permissions:
@@ -28,8 +28,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/tags/{0}', inputs.tag) || github.ref }}
           submodules: true          # sln references ExtLibs\mono (public fork, shallow)
-          fetch-depth: 10
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Validate release tag and checkout
+        env:
+          TAG_INPUT: ${{ inputs.tag }}
+        shell: pwsh
+        run: |
+          $tag = if ($env:GITHUB_EVENT_NAME -eq "workflow_dispatch") { $env:TAG_INPUT } else { $env:GITHUB_REF_NAME }
+          if ([string]::IsNullOrWhiteSpace($tag)) {
+            throw "workflow_dispatch requires an explicit existing tag."
+          }
+          if ($tag -cnotmatch '^v.*-zh.*$') {
+            throw "Release tag must match the zh-Hans convention v*-zh*: $tag"
+          }
+          git check-ref-format "refs/tags/$tag"
+          if ($LASTEXITCODE -ne 0) {
+            throw "Invalid Git tag ref: $tag"
+          }
+          $tagCommit = git rev-parse --verify "refs/tags/$tag^{commit}" 2>$null
+          if ($LASTEXITCODE -ne 0) {
+            throw "Tag does not exist or does not point to a commit: $tag"
+          }
+          $checkoutCommit = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $checkoutCommit -ne $tagCommit) {
+            throw "Checked-out commit does not match tag $tag (tag: $tagCommit, checkout: $checkoutCommit)"
+          }
 
       - name: Cache NuGet packages
         uses: actions/cache@v4
@@ -64,7 +91,16 @@ jobs:
           copy version.txt ..\..\..\
           7z a -tzip "..\..\..\MissionPlanner-zhCN-$tag.zip" *
           cd ..
-          .\md5sum.exe net461 > ..\..\checksums.txt
+          $net461Path = (Resolve-Path .\net461).Path
+          $checksums = Get-ChildItem -LiteralPath $net461Path -File -Recurse | ForEach-Object {
+            $hash = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            $relativePath = $_.FullName.Substring($net461Path.Length + 1).Replace('\', '/')
+            "$hash *net461/$relativePath"
+          }
+          if (-not $checksums) {
+            throw "No files found to checksum in net461."
+          }
+          $checksums | Set-Content -Path ..\..\checksums.txt -Encoding utf8NoBOM
 
       - uses: actions/upload-artifact@v4
         with:
@@ -84,7 +120,9 @@ jobs:
 
           - 上游:https://github.com/ArduPilot/MissionPlanner
           - 本仓库在上游基础上完善 zh-Hans 翻译资源,并对硬编码 UI 字符串做了 i18n 改造(L10NU);详见 README.md
-          - 程序没有数字签名,首次运行会出现安全提示,请先核对 checksums.txt 里的 MD5
+          - 程序没有数字签名,首次运行会出现安全提示;checksums.txt 提供包内文件的 SHA-256 校验值
+          - 校验和与程序都通过同一个未签名 Release 渠道分发,只能帮助发现意外损坏,不能验证发布者身份,也不是数字签名
+          - SHA-256 相较 MD5 具有更强的抗碰撞能力;MD5 虽更快,但不适合用来建立可信校验
           - 下载 MissionPlanner-zhCN-$tag.zip 解压后运行 MissionPlanner.exe;中文 Windows 下默认简体中文,其他语言系统在 配置 → Planner → 界面语言(UI Language) 里切换
           - 如需自行构建:`git submodule update --init` 后用 Visual Studio 2022 / MSBuild 构建 MissionPlanner.sln
           "@
@@ -92,6 +130,10 @@ jobs:
           Set-Content -Path $notesPath -Value $notes -Encoding UTF8
           $assets = @("MissionPlanner-zhCN-$tag.zip", "checksums.txt", "version.txt", "ChangeLog.txt")
           if (gh release view $tag 2>$null) {
+            gh release edit $tag `
+              --title "MissionPlanner zh-Hans $tag" `
+              --notes-file $notesPath
+            if ($LASTEXITCODE -ne 0) { throw "Failed to update existing release metadata for $tag" }
             gh release upload $tag $assets --clobber
           } else {
             gh release create $tag `
