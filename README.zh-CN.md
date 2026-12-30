@@ -49,7 +49,7 @@
 2. 界面语言**默认跟随系统**:从未设置过语言时使用系统界面语言(`L10N.cs` 的 `GetConfigLang()` 返回 `CultureInfo.CurrentUICulture`),中文 Windows 下启动即简体中文。
 3. 其他语言的系统要手动切换:菜单 `配置(Configuration) → Planner → 界面语言(UI Language)`,选择 **简体中文(zh-Hans)**,重启后生效。
 
-Releases 同时提供 `checksums.txt`,其中是压缩包内文件的 SHA-256 校验值。SHA-256 比 MD5 抗碰撞能力更强,本发行版以它作为推荐算法;MD5 虽计算较快,但不适合用来建立可信校验。校验清单和程序通过同一个未签名的 Release 渠道分发,只能发现意外损坏,**不能认证发布者身份,也不是数字签名**;详见落地页 [README.md](README.md) 的校验说明。
+新版 Releases 提供 `checksums-sha256.txt`（SHA-256，优先使用）和兼容用的 `checksums.txt`（MD5）；旧版 Release 可能只有 MD5 清单。SHA-256 比 MD5 抗碰撞能力更强,但两种校验和都与程序通过同一个未签名的 Release 渠道分发,只能发现意外损坏,**不能认证发布者身份,也不是数字签名**。详见落地页 [README.md](README.md) 的校验说明。
 
 ## 与上游同步
 
