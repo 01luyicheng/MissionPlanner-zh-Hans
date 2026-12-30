@@ -733,7 +733,7 @@ Mission Planner将会在30秒内寻找控制板。</value>
     <value>卫星通信异常</value>
   </data>
   <data name="Prearm_check_failed" xml:space="preserve">
-    <value>解锁前检查失败 - 请查看消息</value>
+    <value>解锁条件尚未满足 - 请查看消息中的具体原因</value>
   </data>
   <data name="Invalid_Location" xml:space="preserve">
     <value>位置无效</value>

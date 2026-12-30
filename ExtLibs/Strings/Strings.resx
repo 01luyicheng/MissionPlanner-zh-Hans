@@ -794,7 +794,7 @@ old #{0}  new #{1}</value>
     <value>Bad SatCom</value>
   </data>
   <data name="Prearm_check_failed" xml:space="preserve">
-    <value>Prearm check failed - check messages</value>
+    <value>Arming is not available yet - check messages for the specific reason</value>
   </data>
   <data name="Invalid_Location" xml:space="preserve">
     <value>Invalid Location</value>

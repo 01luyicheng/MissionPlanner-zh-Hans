@@ -350,7 +350,7 @@
       "type": "exact",
       "value": "PreArm: Safety Switch"
     },
-    "zh": "PreArm: 安全开关处于保护状态",
+    "zh": "PreArm: 安全开关仍处于保护状态，请参照设备说明解除后再检查解锁条件",
     "severity": "critical",
     "category": "arming",
     "source": "libraries/AP_Arming/AP_Arming.cpp hardware_safety_check()；ArduCopter/AP_Arming_Copter.cpp arm_checks()"
