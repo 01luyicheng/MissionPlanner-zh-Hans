@@ -115,6 +115,7 @@
     <PackageReference Include="Newtonsoft.Json">
       <Version>13.0.3</Version>
     </PackageReference>
+    <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="8.0.0" />
     <PackageReference Include="SkiaSharp.Views">
       <Version>2.88.6</Version>
     </PackageReference>
